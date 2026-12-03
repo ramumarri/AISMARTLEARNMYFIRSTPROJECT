@@ -1,0 +1,2451 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI SMART LEARN — AI Personal Teacher (Class 1 to 10)</title>
+    <meta name="description" content="Your Personal AI Teacher – Learn Anything, Understand Everything. Personalized AI education platform for Andhra Pradesh State Board & CBSE students in Telugu and English.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Telugu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Master Stylesheet (Phase 1, 2, 3 & 4) -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <!-- ==================== MAIN TOP NAVIGATION BAR ==================== -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <div class="brand-logo" onclick="App.navigate('landing')" role="button" tabindex="0">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+          </div>
+          <span>AI SMART <span>LEARN</span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="nav-links" id="main-nav-links">
+          <span class="nav-item active" data-view="landing" onclick="App.navigate('landing')" data-i18n="nav_home">Home</span>
+          <span class="nav-item" data-view="dashboard" onclick="App.navigate('dashboard')" data-i18n="nav_dashboard">Student Dashboard</span>
+          <span class="nav-item" data-view="chat" onclick="App.navigate('chat')" data-i18n="nav_ai_teacher">AI Teacher</span>
+          <button type="button" class="nav-item" id="nav-quick-quiz" onclick="App.openQuickQuiz()" data-i18n="nav_quiz">AI Quiz</button>
+          <span class="nav-item" id="nav-item-admin" data-view="admin" onclick="App.navigate('admin')" style="display: none;">👑 Admin Portal</span>
+          <div class="nav-explore-wrapper">
+            <button type="button" class="nav-explore-btn" id="nav-explore-toggle" aria-haspopup="true" aria-expanded="false" onclick="App.toggleExploreMenu(event)">
+              <span class="nav-explore-label" data-en="Explore" data-te="మరిన్ని">Explore</span>
+              <span class="nav-explore-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-explore-menu" id="nav-explore-menu" role="menu" aria-labelledby="nav-explore-toggle">
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="analytics" onclick="App.navigate('analytics')" data-i18n="nav_analytics">Progress & Analytics</button>
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" data-view="planner" onclick="App.navigate('planner')" data-i18n="nav_planner">Study Planner</button>
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('features')" data-i18n="nav_features">Features</button>
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('subjects')" data-i18n="nav_subjects">Subjects</button>
+              <button type="button" class="nav-item nav-explore-item" role="menuitem" onclick="App.scrollToSection('pedagogy')" data-i18n="nav_how_it_works">9-Step Method</button>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Right Action Items -->
+        <div class="nav-actions">
+          <!-- Notification Bell with Dropdown -->
+          <div class="notif-wrapper">
+            <button type="button" class="icon-circle-btn" onclick="App.toggleNotifDropdown()" title="Notifications">
+              🔔
+              <span class="notif-badge-count" id="notif-count">2</span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-header">
+                <span data-i18n="notif_title">Notifications</span>
+                <span class="badge badge-blue">2 New</span>
+              </div>
+              <div class="notif-item" onclick="App.navigate('dashboard')">
+                <div class="notif-icon">🎯</div>
+                <div>
+                  <div style="font-weight: 700;">Daily Study Goal Achieved!</div>
+                  <div style="color: var(--color-text-secondary); font-size: 0.78rem;">You completed 3 out of 4 study tasks today.</div>
+                  <div class="notif-time">10 mins ago</div>
+                </div>
+              </div>
+              <div class="notif-item" onclick="App.navigate('dashboard')">
+                <div class="notif-icon">🔥</div>
+                <div>
+                  <div style="font-weight: 700;">Streak Maintained!</div>
+                  <div style="color: var(--color-text-secondary); font-size: 0.78rem;">You are on a 4-day learning streak. Keep it up!</div>
+                  <div class="notif-time">2 hours ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Light / Dark Mode Toggle Button -->
+          <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="App.toggleTheme()" title="Toggle Light / Dark Mode">
+            🌙
+          </button>
+
+          <!-- Bilingual Switcher Toggle (EN / TE) -->
+          <div class="lang-toggle" title="Switch Language / భాష మార్చుకోండి">
+            <button type="button" class="lang-btn active" id="btn-lang-en" onclick="App.setLanguage('en')">English</button>
+            <button type="button" class="lang-btn" id="btn-lang-te" onclick="App.setLanguage('te')">తెలుగు</button>
+          </div>
+
+          <!-- Student Profile Nav Badge -->
+          <div class="user-nav-control">
+            <button type="button" class="user-nav-badge" id="nav-user-badge" aria-haspopup="true" aria-expanded="false" onclick="App.toggleGradeMenu(event)">
+              <span class="user-avatar-mini" id="nav-user-avatar">G</span>
+              <span class="user-nav-name" id="nav-user-name">Guest (Class 8)</span>
+              <span class="user-nav-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-grade-menu" id="nav-grade-menu" role="group" aria-label="Select your class">
+              <span class="nav-grade-menu-label" data-en="Choose your class" data-te="మీ తరగతిని ఎంచుకోండి">Choose your class</span>
+              <div class="nav-grade-options">
+                <button type="button" class="nav-grade-option" data-grade="1" onclick="App.chooseGrade(1)">Class 1</button>
+                <button type="button" class="nav-grade-option" data-grade="2" onclick="App.chooseGrade(2)">Class 2</button>
+                <button type="button" class="nav-grade-option" data-grade="3" onclick="App.chooseGrade(3)">Class 3</button>
+                <button type="button" class="nav-grade-option" data-grade="4" onclick="App.chooseGrade(4)">Class 4</button>
+                <button type="button" class="nav-grade-option" data-grade="5" onclick="App.chooseGrade(5)">Class 5</button>
+                <button type="button" class="nav-grade-option" data-grade="6" onclick="App.chooseGrade(6)">Class 6</button>
+                <button type="button" class="nav-grade-option" data-grade="7" onclick="App.chooseGrade(7)">Class 7</button>
+                <button type="button" class="nav-grade-option" data-grade="8" onclick="App.chooseGrade(8)">Class 8</button>
+                <button type="button" class="nav-grade-option" data-grade="9" onclick="App.chooseGrade(9)">Class 9</button>
+                <button type="button" class="nav-grade-option" data-grade="10" onclick="App.chooseGrade(10)">Class 10</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm nav-auth-btn" id="nav-auth-button" onclick="App.handleAuthAction()">Sign In</button>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" data-en-aria-label="Open navigation menu" data-te-aria-label="నావిగేషన్ మెనూని తెరవండి" aria-controls="main-nav-links" aria-expanded="false" onclick="App.toggleMobileMenu()">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 1: HOMEPAGE (PHASE 1 & PHASE 2 PRESERVED)                 -->
+    <!-- ============================================================== -->
+    <main id="view-landing" class="view-section active">
+      
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="badge badge-ai" data-i18n="hero_badge">✨ AP State Board & CBSE • Class 1 to 10</span>
+            
+            <span class="hero-tagline" data-i18n="brand_tagline">"Your Personal AI Teacher – Learn Anything, Understand Everything."</span>
+
+            <h1 class="hero-title">
+              <span data-i18n="hero_title_1">Learn Smarter with Your</span> <br>
+              <span class="gradient-text" data-i18n="hero_title_ai">AI Teacher</span> <br>
+              <span class="accent-text" data-i18n="hero_title_2">in Telugu & English</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              A friendly learning companion for Andhra Pradesh students. Explore school topics with step-by-step sample explanations, everyday examples, and English or Telugu voice tools.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" onclick="App.navigate('chat')" data-i18n="hero_btn_chat">
+                Ask AI Teacher Now 🚀
+              </button>
+              <button type="button" class="btn btn-voice btn-lg" onclick="App.navigate('dashboard')" data-i18n="hero_btn_dash">
+                Open Student Dashboard 📊
+              </button>
+            </div>
+
+            <div class="preview-card ai-tutor-card" id="aiTutorCard">
+              <div class="preview-header tutor-header">
+                <div class="teacher-tag tutor-info">
+                  <div class="avatar-circle ai-robot-avatar robot-avatar" role="img" aria-label="AI Robot">
+                    <span class="ai-robot-antenna"><span></span></span>
+                    <span class="ai-robot-face"><span class="ai-robot-eye"></span><span class="ai-robot-eye"></span><span class="ai-robot-mouth"></span></span>
+                  </div>
+                  <div>
+                    <h3 data-i18n="preview_teacher_name">AI Robot Tutor</h3>
+                    <div class="status-text" data-en="● Local demo • Adapts to your level" data-te="● స్థానిక డెమో • మీ స్థాయికి అనుగుణంగా">● Local demo • Adapts to your level</div>
+                  </div>
+                </div>
+                <span class="badge badge-green class-badge" id="classModeBadge">Class 8 Mode</span>
+              </div>
+
+              <div class="hero-preview-prompts quick-prompts" id="quickPrompts">
+                <span class="hero-preview-prompts-label" data-en="Quick questions" data-te="త్వరిత ప్రశ్నలు">Quick questions</span>
+                <div class="hero-preview-chip-list" id="hero-preview-chips" aria-label="Sample questions"></div>
+              </div>
+
+              <div class="preview-chat-body chat-box" id="chatBox">
+                <div class="chat-bubble bubble-student msg user-msg" id="hero-preview-q" data-i18n="preview_sample_q">
+                  Can you explain Photosynthesis in simple words with a daily life example?
+                </div>
+                <div class="chat-bubble bubble-teacher msg ai-msg">
+                  <div class="preview-thinking typing-indicator" id="hero-preview-thinking" hidden>
+                    <span data-en="AI Teacher is thinking" data-te="AI టీచర్ ఆలోచిస్తోంది">AI Teacher is thinking</span>
+                    <span class="preview-thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  </div>
+                  <div id="hero-preview-a" data-i18n="preview_sample_a">
+                    Of course! Think of a green leaf as a mini kitchen. Just like you need rice, water, and gas flame to cook food, plants take Sunlight (flame), Carbon Dioxide from air, and Water from soil to make their food (Glucose) and release fresh Oxygen for us!
+                  </div>
+                  <button type="button" class="listen-pill" onclick="App.speakHeroPreview()" aria-label="Listen to AI Robot response" data-en-aria-label="Listen to AI Robot response" data-te-aria-label="AI రోబో సమాధానాన్ని వినండి">
+                    <div class="sound-wave paused" id="hero-sound-wave">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <span data-i18n="preview_listen_btn">Listen to AI Robot</span>
+                  </button>
+                </div>
+              </div>
+
+              <form class="preview-input-box chat-input-bar" id="chatForm" onsubmit="event.preventDefault(); App.askHeroPreview()">
+                <input type="text" class="preview-input" id="userInput" placeholder="Ask any school question in Telugu or English..." data-i18n-placeholder="preview_input_ph" autocomplete="off">
+                <button type="button" class="preview-mic-btn mic-btn" id="micBtn" aria-label="Start voice input" data-en-aria-label="Start voice input" data-te-aria-label="వాయిస్ ఇన్‌పుట్ ప్రారంభించండి" aria-pressed="false" onclick="App.toggleHeroPreviewListening()">🎙️</button>
+                <button type="submit" class="preview-send-btn send-btn" title="Send" aria-label="Send question" data-en-aria-label="Send question" data-te-aria-label="ప్రశ్నను పంపండి">➤</button>
+              </form>
+              <span class="sr-only" id="hero-preview-status" aria-live="polite"></span>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-item">
+                <h4 data-i18n="hero_stat_students">Class 1–10</h4>
+                <p data-i18n="hero_stat_students_label">AP SCERT Aligned</p>
+              </div>
+              <div class="stat-item">
+                <h4 data-i18n="hero_stat_bilingual">Telugu & English</h4>
+                <p data-i18n="hero_stat_bilingual_label">Bilingual Audio & Text</p>
+              </div>
+              <div class="stat-item">
+                <h4 data-i18n="hero_stat_accuracy">9-Step</h4>
+                <p data-i18n="hero_stat_accuracy_label">Pedagogical Method</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Interactive Preview Window -->
+          <div class="hero-visual">
+            <section class="hero-video-card" aria-label="AI Smart Learn robot video">
+              <video id="hero-robot-video" controls playsinline preload="metadata" poster="assets/hero-background.png" aria-label="Learn With AI Smart Learn robot video">
+                <source src="assets/intro.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+            </section>
+
+            <figure class="tutor-image-banner">
+              <img src="assets/hero-background.png" alt="A student learning with an AI robot in a colorful Smart Learn classroom" fetchpriority="high" decoding="async">
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Class 1 to 10 Selector Strip -->
+      <section class="grade-strip">
+        <div class="container grade-strip-inner">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 800;">
+              <span>🎯</span>
+              <span data-i18n="grade_strip_heading">Select Your Class (AP State Board / CBSE):</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.2rem;">
+              Class 1–2 (Basic) • Class 3–5 (Foundation) • Class 6–8 (Concept) • Class 9–10 (Exam Prep)
+            </div>
+          </div>
+
+          <div class="grade-pill-list" id="landing-grade-pills">
+            <button type="button" class="grade-pill" data-grade="1" onclick="App.selectGrade(1)">Class 1</button>
+            <button type="button" class="grade-pill" data-grade="2" onclick="App.selectGrade(2)">Class 2</button>
+            <button type="button" class="grade-pill" data-grade="3" onclick="App.selectGrade(3)">Class 3</button>
+            <button type="button" class="grade-pill" data-grade="4" onclick="App.selectGrade(4)">Class 4</button>
+            <button type="button" class="grade-pill" data-grade="5" onclick="App.selectGrade(5)">Class 5</button>
+            <button type="button" class="grade-pill" data-grade="6" onclick="App.selectGrade(6)">Class 6</button>
+            <button type="button" class="grade-pill" data-grade="7" onclick="App.selectGrade(7)">Class 7</button>
+            <button type="button" class="grade-pill active" data-grade="8" onclick="App.selectGrade(8)">Class 8</button>
+            <button type="button" class="grade-pill" data-grade="9" onclick="App.selectGrade(9)">Class 9</button>
+            <button type="button" class="grade-pill" data-grade="10" onclick="App.selectGrade(10)">Class 10</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="features-section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-ai" data-i18n="features_tag">WHY STUDENTS LOVE US</span>
+            <h2 class="section-title" data-i18n="features_title">Everything a Student Needs to Excel</h2>
+            <p class="section-desc" data-i18n="features_desc">Tailored specifically for Andhra Pradesh State Board and CBSE school students, combining cutting-edge AI with child-safe educational pedagogy.</p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-box">
+              <div class="feature-icon">👩‍🏫</div>
+              <h3 data-i18n="feat_1_title">1-on-1 AI Personal Teacher</h3>
+              <p data-i18n="feat_1_desc">A warm, patient teacher available 24/7 who never gets tired of your doubts, no matter how simple.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon" style="background: #faf5ff; color: #7c3aed;">🎙️</div>
+              <h3 data-i18n="feat_2_title">Interactive Voice Agent</h3>
+              <p data-i18n="feat_2_desc">Speak directly into your microphone in Telugu or English. Listen to natural, clear explanations with full playback controls.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon" style="background: #ecfdf5; color: #059669;">📊</div>
+              <h3 data-i18n="feat_3_title">Class 1–10 Tailored Level</h3>
+              <p data-i18n="feat_3_desc">Automatically adapts vocabulary, depth, and examples depending on whether you are in Primary, Middle, or High School.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon" style="background: #fffbeb; color: #d97706;">📝</div>
+              <h3 data-i18n="feat_4_title">Smart Quiz & Practice Tests</h3>
+              <p data-i18n="feat_4_desc">Generates custom topic quizzes with instant feedback, polite mistake explanations, and revision hints.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon" style="background: #fff1f2; color: #e11d48;">📚</div>
+              <h3 data-i18n="feat_5_title">Homework Helper & Step Solver</h3>
+              <p data-i18n="feat_5_desc">Breaks complex math and science questions into easy, manageable steps without just giving away answers.</p>
+            </div>
+            <div class="feature-box">
+              <div class="feature-icon" style="background: #e0e7ff; color: #4338ca;">🎯</div>
+              <h3 data-i18n="feat_6_title">Personalized Study Planner</h3>
+              <p data-i18n="feat_6_desc">Set daily goals, track chapter completions, and receive motivational nudges to keep your streak alive.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subjects Section -->
+      <section class="subjects-section" id="subjects">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-blue" data-i18n="subjects_tag">CURRICULUM COVERAGE</span>
+            <h2 class="section-title" data-i18n="subjects_title">Master Every School Subject</h2>
+            <p class="section-desc" data-i18n="subjects_desc">In-depth concept mastery across core subjects with both conceptual clarity and exam-readiness.</p>
+          </div>
+
+          <div class="subjects-grid">
+            <div class="subject-box" onclick="App.openSubjectInChat('Mathematics')">
+              <div class="subject-icon">📐</div>
+              <div class="subject-name" data-i18n="sub_math">Mathematics</div>
+              <div class="subject-telugu-name" data-i18n="sub_math_te">గణితం (Mathematics)</div>
+              <div class="subject-desc" data-i18n="sub_math_desc">Arithmetic, Algebra, Geometry, Trigonometry, Step-by-step problem solver.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Science')">
+              <div class="subject-icon">🔬</div>
+              <div class="subject-name" data-i18n="sub_sci">Science (Physical & Biological)</div>
+              <div class="subject-telugu-name" data-i18n="sub_sci_te">సైన్స్ (భౌతిక, రసాయన, జీవ శాస్త్రాలు)</div>
+              <div class="subject-desc" data-i18n="sub_sci_desc">Living organisms, forces, chemical reactions, daily phenomena with visual models.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Social Studies')">
+              <div class="subject-icon">🌍</div>
+              <div class="subject-name" data-i18n="sub_social">Social Studies</div>
+              <div class="subject-telugu-name" data-i18n="sub_social_te">సాంఘిక శాస్త్రం (Social Studies)</div>
+              <div class="subject-desc" data-i18n="sub_social_desc">History, Geography, Civics, Indian Constitution, world maps, and governance.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('English')">
+              <div class="subject-icon">📖</div>
+              <div class="subject-name" data-i18n="sub_english">English Grammar & Lit</div>
+              <div class="subject-telugu-name" data-i18n="sub_english_te">ఇంగ్లీష్ గ్రామర్ మరియు కమ్యూనికేషన్</div>
+              <div class="subject-desc" data-i18n="sub_english_desc">Tenses, vocabulary builder, sentence framing, comprehension, creative writing.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Telugu')">
+              <div class="subject-icon">🪶</div>
+              <div class="subject-name" data-i18n="sub_telugu">Telugu (తెలుగు భాష)</div>
+              <div class="subject-telugu-name" data-i18n="sub_telugu_te">తెలుగు వ్యాకరణం మరియు పాఠాలు</div>
+              <div class="subject-desc" data-i18n="sub_telugu_desc">సంధులు, సమాసాలు, అలంకారాలు, పద్యాలు, భావాలు, మరియు తెలుగు రచన.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Computer Science')">
+              <div class="subject-icon">💻</div>
+              <div class="subject-name" data-i18n="sub_cs">Computer Science & AI</div>
+              <div class="subject-telugu-name" data-i18n="sub_cs_te">కంప్యూటర్ సైన్స్ & సాంకేతికత</div>
+              <div class="subject-desc" data-i18n="sub_cs_desc">Basics of computers, coding logic, safe internet habits, and AI fundamentals.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Physics')">
+              <div class="subject-icon">⚡</div>
+              <div class="subject-name" data-en="Physics" data-te="భౌతిక శాస్త్రం">Physics</div>
+              <div class="subject-telugu-name" data-en="Motion, light & energy" data-te="చలనం, కాంతి & శక్తి">Motion, light & energy</div>
+              <div class="subject-desc" data-en="Explore motion, forces, light and sound through familiar examples." data-te="పరిచయమైన ఉదాహరణలతో చలనం, బలాలు, కాంతి మరియు ధ్వనిని అన్వేషించండి.">Explore motion, forces, light and sound through familiar examples.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Chemistry')">
+              <div class="subject-icon">⚗️</div>
+              <div class="subject-name" data-en="Chemistry" data-te="రసాయన శాస్త్రం">Chemistry</div>
+              <div class="subject-telugu-name" data-en="Matter & materials" data-te="పదార్థాలు & వస్తువులు">Matter & materials</div>
+              <div class="subject-desc" data-en="Learn about materials, mixtures, atoms and the changes around you." data-te="పదార్థాలు, మిశ్రమాలు, పరమాణువులు మరియు మీ చుట్టూ జరిగే మార్పుల గురించి తెలుసుకోండి.">Learn about materials, mixtures, atoms and the changes around you.</div>
+            </div>
+            <div class="subject-box" onclick="App.openSubjectInChat('Biology')">
+              <div class="subject-icon">🧬</div>
+              <div class="subject-name" data-en="Biology" data-te="జీవ శాస్త్రం">Biology</div>
+              <div class="subject-telugu-name" data-en="Life & living things" data-te="జీవితం & జీవులు">Life & living things</div>
+              <div class="subject-desc" data-en="Discover plants, animals, the human body and the habitats we share." data-te="మొక్కలు, జంతువులు, మానవ శరీరం మరియు మన నివాస ప్రాంతాలను తెలుసుకోండి.">Discover plants, animals, the human body and the habitats we share.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9-Step Pedagogy -->
+      <section class="pedagogy-section" id="pedagogy">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-ai" data-i18n="pedagogy_tag">OUR TEACHING PHILOSOPHY</span>
+            <h2 class="section-title" data-i18n="pedagogy_title">The 9-Step AI Teaching Method</h2>
+            <p class="section-desc" data-i18n="pedagogy_desc">Every answer follows an evidence-based pedagogical sequence designed to foster genuine understanding rather than rote memorization.</p>
+          </div>
+
+          <div class="pedagogy-grid">
+            <div class="pedagogy-card">
+              <div class="step-num">1</div>
+              <h4 data-i18n="step1_title">1. Understand Question</h4>
+              <p data-i18n="step1_desc">Extracts core inquiry and intent.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">2</div>
+              <h4 data-i18n="step2_title">2. Detect Class Level</h4>
+              <p data-i18n="step2_desc">Tunes depth for Class 1 to 10.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">3</div>
+              <h4 data-i18n="step3_title">3. Simple Language</h4>
+              <p data-i18n="step3_desc">Delivers clean, jargon-free explanations in EN or TE.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">4</div>
+              <h4 data-i18n="step4_title">4. Real-life Analogy</h4>
+              <p data-i18n="step4_desc">Connects abstract ideas to daily familiar objects.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">5</div>
+              <h4 data-i18n="step5_title">5. Step-by-Step Breakdown</h4>
+              <p data-i18n="step5_desc">Divides heavy calculations or theorems into bite-sized units.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">6</div>
+              <h4 data-i18n="step6_title">6. Formulas & Diagrams</h4>
+              <p data-i18n="step6_desc">Provides clear formulas and structural diagrams.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">7</div>
+              <h4 data-i18n="step7_title">7. Check Understanding</h4>
+              <p data-i18n="step7_desc">Asks 2 gentle follow-up questions to check grasp.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">8</div>
+              <h4 data-i18n="step8_title">8. Polite Correction</h4>
+              <p data-i18n="step8_desc">Encourages students and explains misconceptions warmly.</p>
+            </div>
+            <div class="pedagogy-card">
+              <div class="step-num">9</div>
+              <h4 data-i18n="step9_title">9. Summary Revision</h4>
+              <p data-i18n="step9_desc">Gives quick bullet points for final exam revision.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="faq-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="badge badge-ai" data-i18n="faq_tag">FREQUENTLY ASKED QUESTIONS</span>
+            <h2 class="section-title" data-i18n="faq_title">Got Questions? We've Got Answers</h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item active" onclick="this.classList.toggle('active')">
+              <div class="faq-question">
+                <span data-i18n="faq_q1">Is this platform suitable for both English and Telugu medium students?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-answer" data-i18n="faq_a1">
+                Yes! AI Smart Learn natively supports both English and Telugu for text explanations as well as voice reading. You can switch languages anytime with one click.
+              </div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+              <div class="faq-question">
+                <span data-i18n="faq_q2">Which classes and curriculums are covered?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-answer" data-i18n="faq_a2">
+                It covers Class 1 through Class 10, aligning with Andhra Pradesh State Board (SCERT AP) and CBSE fundamentals across all key subjects.
+              </div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+              <div class="faq-question">
+                <span data-i18n="faq_q3">How does the AI adapt to a 3rd grader versus a 10th grader?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-answer" data-i18n="faq_a3">
+                When you select your class, our AI teacher tunes its sentence structure, vocabulary, examples, and depth. A 3rd grader receives playful analogies, while a 10th grader receives formulaic rigor and board-exam oriented steps.
+              </div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('active')">
+              <div class="faq-question">
+                <span data-i18n="faq_q4">Is student data safe and protected?</span>
+                <span>+</span>
+              </div>
+              <div class="faq-answer" data-i18n="faq_a4">
+                Absolutely. We adhere to child online privacy guidelines. We do not sell data, do not display third-party advertisements, and maintain strict parental consent protocols.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-grid">
+            <div>
+              <h3 style="color: white; font-size: 1.35rem; font-weight: 800; margin-bottom: 0.75rem;" data-i18n="brand_name">AI SMART LEARN</h3>
+              <p style="font-size: 0.9rem; line-height: 1.6;" data-i18n="footer_desc">Empowering every school student with a personalized, bilingual AI Teacher. Building the future of accessible education.</p>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer_platform">Platform</h4>
+              <a onclick="App.navigate('chat')">AI Teacher Chat</a>
+              <a onclick="App.navigate('dashboard')">Student Dashboard</a>
+              <a onclick="App.openAuthModal('register')">Student Registration</a>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer_subjects">Subjects</h4>
+              <a onclick="App.navigate('chat')">Mathematics</a>
+              <a onclick="App.navigate('chat')">Science</a>
+              <a onclick="App.navigate('chat')">Social Studies</a>
+              <a onclick="App.navigate('chat')">Telugu</a>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer_safety">Safety & Trust</h4>
+              <a>Child Safety Policy</a>
+              <a>Parental Consent</a>
+              <a>Pedagogy Method</a>
+              <a>Support</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2026 AI Smart Learn Inc. All rights reserved.</p>
+            <span>Class 1 to 10 EdTech • AP State Board & CBSE • Telugu & English</span>
+          </div>
+        </div>
+      </footer>
+
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 2: PHASE 3 STUDENT DASHBOARD                              -->
+    <!-- ============================================================== -->
+    <main id="view-dashboard" class="view-section">
+      <div class="dashboard-page-wrapper">
+        
+        <!-- 1. LEFT SIDEBAR NAVIGATION -->
+        <aside class="dash-sidebar" id="dash-sidebar">
+          <!-- Student Profile Card in Sidebar -->
+          <div class="sidebar-profile-card">
+            <div class="sidebar-avatar" id="sidebar-user-avatar">P</div>
+            <div style="overflow: hidden;">
+              <div class="sidebar-student-name" id="sidebar-user-name">Priya Sharma</div>
+              <div class="sidebar-student-meta" id="sidebar-user-meta">Class 8 • AP State Board</div>
+            </div>
+          </div>
+
+          <!-- Sidebar Navigation Menu -->
+          <nav class="sidebar-nav">
+            <div class="sidebar-link active" onclick="App.handleSidebarNav('overview')">
+              <span class="sidebar-link-icon">📊</span>
+              <span data-i18n="side_overview">Overview</span>
+            </div>
+            <div class="sidebar-link" onclick="App.navigate('chat')">
+              <span class="sidebar-link-icon">👩‍🏫</span>
+              <span data-i18n="side_ai_teacher">AI Personal Teacher</span>
+            </div>
+            <div class="sidebar-link" onclick="App.navigate('chat')">
+              <span class="sidebar-link-icon">🎙️</span>
+              <span data-i18n="side_voice_teacher">Voice AI Teacher</span>
+            </div>
+            <div class="sidebar-link" onclick="App.handleSidebarNav('my_subjects')">
+              <span class="sidebar-link-icon">📚</span>
+              <span data-i18n="side_my_subjects">My Subjects</span>
+            </div>
+            <div class="sidebar-link" onclick="App.handleSidebarNav('smart_notes')">
+              <span class="sidebar-link-icon">📝</span>
+              <span data-i18n="side_smart_notes">Smart Notes</span>
+            </div>
+            <div class="sidebar-link" onclick="App.handleSidebarNav('homework')">
+              <span class="sidebar-link-icon">💡</span>
+              <span data-i18n="side_homework">Homework Helper</span>
+            </div>
+            <div class="sidebar-link" onclick="App.handleSidebarNav('quiz')">
+              <span class="sidebar-link-icon">🎯</span>
+              <span data-i18n="side_quiz">AI Quiz Generator</span>
+            </div>
+            <div class="sidebar-link" onclick="App.handleSidebarNav('planner')">
+              <span class="sidebar-link-icon">📅</span>
+              <span data-i18n="side_planner">Study Planner</span>
+            </div>
+            <div class="sidebar-link" onclick="App.handleSidebarNav('progress')">
+              <span class="sidebar-link-icon">📈</span>
+              <span data-i18n="side_progress">My Progress</span>
+            </div>
+            <div class="sidebar-link" onclick="App.openAuthModal()">
+              <span class="sidebar-link-icon">⚙️</span>
+              <span data-i18n="side_settings">Settings & Profile</span>
+            </div>
+          </nav>
+
+          <!-- Sidebar Footer Logout Button -->
+          <div class="sidebar-footer">
+            <button type="button" class="btn btn-danger btn-sm w-full" onclick="App.handleLogout()">
+              🚪 <span data-i18n="btn_logout">Logout</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- 2. MAIN DASHBOARD CONTENT PANE -->
+        <section class="dash-main-pane">
+          
+          <!-- Welcome Hero Section -->
+          <div class="dash-welcome-card">
+            <div style="z-index: 2;">
+              <h2 class="dash-welcome-heading" id="dash-welcome-title">Welcome Back, Priya! 👋</h2>
+              <p class="dash-welcome-sub" id="dash-welcome-sub">Ready to continue your learning journey today?</p>
+              
+              <div class="dash-header-pills">
+                <span class="dash-pill-white" id="dash-board-pill">🏛️ AP State Board (SCERT)</span>
+                <span class="dash-pill-white" id="dash-class-pill">🎯 Class 8 Student</span>
+                <span class="dash-pill-white" id="dash-streak-pill">🔥 4 Days Streak</span>
+              </div>
+            </div>
+
+            <div style="z-index: 2; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
+              <button type="button" class="btn btn-voice" onclick="App.navigate('chat')">
+                👩‍🏫 Ask AI Teacher Chat 🚀
+              </button>
+              <span style="font-size: 0.78rem; opacity: 0.85;">Active Chapter: Photosynthesis</span>
+            </div>
+          </div>
+
+          <!-- Class Selection Bar (Class 1 to 10) -->
+          <div style="background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div style="font-weight: 800; font-size: 1rem; color: var(--color-text-main); display: flex; align-items: center; gap: 0.5rem;">
+                <span>🎯</span>
+                <span data-i18n="dash_class_select_title">Select Your Class (Adapts Subjects & Difficulty):</span>
+              </div>
+              <span class="badge badge-ai" id="dash-stage-badge">Middle School (Concept Stage)</span>
+            </div>
+
+            <div class="grade-pill-list" id="dashboard-grade-pills">
+              <button type="button" class="grade-pill" data-grade="1" onclick="App.selectGrade(1)">Class 1</button>
+              <button type="button" class="grade-pill" data-grade="2" onclick="App.selectGrade(2)">Class 2</button>
+              <button type="button" class="grade-pill" data-grade="3" onclick="App.selectGrade(3)">Class 3</button>
+              <button type="button" class="grade-pill" data-grade="4" onclick="App.selectGrade(4)">Class 4</button>
+              <button type="button" class="grade-pill" data-grade="5" onclick="App.selectGrade(5)">Class 5</button>
+              <button type="button" class="grade-pill" data-grade="6" onclick="App.selectGrade(6)">Class 6</button>
+              <button type="button" class="grade-pill" data-grade="7" onclick="App.selectGrade(7)">Class 7</button>
+              <button type="button" class="grade-pill active" data-grade="8" onclick="App.selectGrade(8)">Class 8</button>
+              <button type="button" class="grade-pill" data-grade="9" onclick="App.selectGrade(9)">Class 9</button>
+              <button type="button" class="grade-pill" data-grade="10" onclick="App.selectGrade(10)">Class 10</button>
+            </div>
+          </div>
+
+          <!-- Quick Access Cards -->
+          <div class="dash-section-head" style="margin-top: 0;">
+            <h3 class="dash-section-title">
+              <span>⚡</span>
+              <span data-i18n="dash_quick_access_title">Quick Access Learning Hub</span>
+            </h3>
+            <span class="dash-section-subtitle">Jump directly into your favorite learning tools</span>
+          </div>
+
+          <div class="quick-access-grid">
+            <div class="quick-card" onclick="App.navigate('chat')">
+              <div class="quick-icon-wrap" style="background: #eff6ff; color: #2563eb;">👩‍🏫</div>
+              <h4 data-i18n="qa_ai_teacher">AI Personal Teacher</h4>
+              <p data-i18n="qa_ai_teacher_desc">Clear any doubt step-by-step with real-life examples in simple words.</p>
+              <span class="quick-badge-tag badge-blue">Chat Online</span>
+            </div>
+
+            <div class="quick-card" onclick="App.navigate('chat')">
+              <div class="quick-icon-wrap" style="background: #faf5ff; color: #7c3aed;">🎙️</div>
+              <h4 data-i18n="qa_voice_teacher">Voice AI Teacher</h4>
+              <p data-i18n="qa_voice_teacher_desc">Speak in Telugu or English and listen to answers naturally.</p>
+              <span class="quick-badge-tag badge-ai">Bilingual Speech</span>
+            </div>
+
+            <div class="quick-card" onclick="App.handleQuickAction('my_subjects')">
+              <div class="quick-icon-wrap" style="background: #ecfdf5; color: #059669;">📚</div>
+              <h4 data-i18n="qa_my_subjects">My Subjects</h4>
+              <p data-i18n="qa_my_subjects_desc">Explore curriculum chapters, diagrams, and textbook concepts.</p>
+              <span class="quick-badge-tag badge-green">AP SCERT</span>
+            </div>
+
+            <div class="quick-card" onclick="App.handleQuickAction('smart_notes')">
+              <div class="quick-icon-wrap" style="background: #fffbeb; color: #d97706;">📝</div>
+              <h4 data-i18n="qa_smart_notes">Smart Notes</h4>
+              <p data-i18n="qa_smart_notes_desc">Quick revision bullet points, formulas, and board exam summaries.</p>
+              <span class="quick-badge-tag" style="background: #fef3c7; color: #b45309;">Exam Ready</span>
+            </div>
+
+            <div class="quick-card" onclick="App.handleQuickAction('homework')">
+              <div class="quick-icon-wrap" style="background: #fff1f2; color: #e11d48;">💡</div>
+              <h4 data-i18n="qa_homework">Homework Helper</h4>
+              <p data-i18n="qa_homework_desc">Step-by-step problem solver for Math and Science exercises.</p>
+              <span class="quick-badge-tag" style="background: #ffe4e6; color: #be123c;">Step-by-Step</span>
+            </div>
+
+            <div class="quick-card" onclick="App.handleQuickAction('quiz')">
+              <div class="quick-icon-wrap" style="background: #e0e7ff; color: #4338ca;">🎯</div>
+              <h4 data-i18n="qa_quiz">AI Quiz Generator</h4>
+              <p data-i18n="qa_quiz_desc">Generate 5-minute practice tests with instant polite feedback.</p>
+              <span class="quick-badge-tag" style="background: #e0e7ff; color: #4338ca;">Points & Badges</span>
+            </div>
+
+            <div class="quick-card" onclick="App.handleQuickAction('planner')">
+              <div class="quick-icon-wrap" style="background: #f0fdf4; color: #15803d;">📅</div>
+              <h4 data-i18n="qa_planner">Study Planner</h4>
+              <p data-i18n="qa_planner_desc">Daily goals checklist and study timetable tracker.</p>
+              <span class="quick-badge-tag badge-green">Streak Alive</span>
+            </div>
+
+            <div class="quick-card" onclick="App.handleQuickAction('progress')">
+              <div class="quick-icon-wrap" style="background: #f5f3ff; color: #6d28d9;">📈</div>
+              <h4 data-i18n="qa_progress">My Progress</h4>
+              <p data-i18n="qa_progress_desc">Visual learning history, chapter completion, and weak topic alerts.</p>
+              <span class="quick-badge-tag badge-ai">Detailed Analytics</span>
+            </div>
+          </div>
+
+          <!-- Subjects Section -->
+          <div class="dash-section-head">
+            <h3 class="dash-section-title">
+              <span>📚</span>
+              <span data-i18n="dash_subjects_title">Class Subjects (AP State Board & CBSE)</span>
+            </h3>
+            <span class="dash-section-subtitle" id="dash-subject-count-lbl">Showing Core Subjects</span>
+          </div>
+
+          <div class="subjects-dash-grid" id="dashboard-subjects-container">
+            <!-- Dynamically populated via JS -->
+          </div>
+
+          <!-- Learning Progress Metrics -->
+          <div class="dash-section-head">
+            <h3 class="dash-section-title">
+              <span>📊</span>
+              <span data-i18n="dash_progress_title">Learning Progress & Performance</span>
+            </h3>
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <span class="badge badge-blue">Real-Time Sync</span>
+              <button type="button" class="btn btn-outline btn-sm" onclick="App.navigate('analytics')">Full Analytics 📈</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid-4">
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background: #eff6ff; color: #2563eb;">📚</div>
+              <div>
+                <div class="metric-val" id="metric-lessons-val">24 / 32</div>
+                <div class="metric-lbl" data-i18n="metric_lessons">Lessons Completed (75%)</div>
+                <div class="progress-bar-wrap" style="width: 140px; margin-bottom: 0;">
+                  <div class="progress-bar-fill" style="width: 75%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background: #ecfdf5; color: #059669;">🎯</div>
+              <div>
+                <div class="metric-val" id="metric-quiz-val">88%</div>
+                <div class="metric-lbl" data-i18n="metric_quiz">Avg Quiz Score (Grade A)</div>
+                <div class="progress-bar-wrap" style="width: 140px; margin-bottom: 0;">
+                  <div class="progress-bar-fill" id="metric-quiz-fill" style="width: 88%; background: var(--gradient-emerald);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background: #fffbeb; color: #d97706;">⏱️</div>
+              <div>
+                <div class="metric-val" id="metric-hours-val">18.5 Hrs</div>
+                <div class="metric-lbl" data-i18n="metric_hours">Study Hours This Week</div>
+                <div class="progress-bar-wrap" style="width: 140px; margin-bottom: 0;">
+                  <div class="progress-bar-fill" style="width: 65%; background: var(--gradient-amber);"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-icon-box" style="background: #faf5ff; color: #7c3aed;">🔥</div>
+              <div>
+                <div class="metric-val" id="metric-streak-val">4 Days</div>
+                <div class="metric-lbl" data-i18n="metric_streak">Active Learning Streak</div>
+                <div style="font-size: 0.75rem; color: #059669; font-weight: 700; margin-top: 0.35rem;">● Goal: Reach 7 Days!</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Study Plan & Recent Activity -->
+          <div class="dash-bottom-grid">
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <div>
+                  <h4 class="dash-card-title" data-i18n="dash_plan_title">🎯 Today's Study Plan & Tasks</h4>
+                  <div style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 0.2rem;">
+                    Daily Goal: 3 of 4 tasks completed (75%)
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="App.addNewGoalPrompt()">
+                  + Add Task
+                </button>
+              </div>
+
+              <div class="progress-bar-wrap">
+                <div class="progress-bar-fill" id="daily-goal-progress-fill" style="width: 75%;"></div>
+              </div>
+
+              <div class="goals-list" id="dashboard-goals-checklist">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+
+            <div class="dash-card">
+              <div class="dash-card-header">
+                <h4 class="dash-card-title" data-i18n="dash_recent_title">🕒 Recent Learning Activity</h4>
+                <button type="button" class="btn btn-outline btn-sm" onclick="App.addNewRecentTopicPrompt()">
+                  + Record Lesson
+                </button>
+              </div>
+
+              <div id="dashboard-recent-activity-list">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 3: PHASE 4 AI PERSONAL TEACHER CHAT SYSTEM                -->
+    <!-- ============================================================== -->
+    <main id="view-chat" class="view-section">
+      <div class="chat-page-wrapper">
+        
+        <!-- 1. CHAT SESSIONS SIDEBAR (ChatGPT Style) -->
+        <aside class="chat-sessions-sidebar" id="chat-sidebar">
+          <div class="chat-sidebar-header">
+            <button type="button" class="btn btn-primary w-full" onclick="ChatEngine.newChatSession()">
+              + New Conversation 💬
+            </button>
+            <input type="text" class="chat-search-input" id="chat-session-search" placeholder="Search conversations..." oninput="ChatEngine.filterSessions(this.value)">
+          </div>
+
+          <div class="chat-history-container" id="chat-sessions-list">
+            <!-- Dynamically populated chat session list -->
+          </div>
+
+          <div class="chat-sidebar-footer">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--color-text-muted);">Current Mode:</span>
+              <span class="badge badge-blue" id="chat-teaching-mode-pill">Class 8 AP SCERT</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm w-full" onclick="ChatEngine.clearAllChatHistory()">
+              Clear All History 🗑️
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm w-full" onclick="App.navigate('dashboard')">
+              ← Back to Dashboard
+            </button>
+          </div>
+        </aside>
+
+        <!-- 2. MAIN CHAT CONVERSATION FEED -->
+        <section class="chat-conversation-area">
+          
+          <!-- Header Bar -->
+          <div class="chat-conversation-header">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <button type="button" class="chat-sidebar-toggle-btn" id="chat-sidebar-toggle-btn" onclick="ChatEngine.toggleMobileSidebar()" title="Toggle Chat History">
+                💬 <span>History</span>
+              </button>
+              <div class="chat-teacher-identity">
+                <div class="avatar-circle ai-robot-avatar" role="img" aria-label="AI Robot">
+                  <span class="ai-robot-antenna"><span></span></span>
+                  <span class="ai-robot-face"><span class="ai-robot-eye"></span><span class="ai-robot-eye"></span><span class="ai-robot-mouth"></span></span>
+                </div>
+                <div>
+                  <div style="font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>AI Robot Tutor</span>
+                    <span class="badge badge-green" style="font-size: 0.65rem; padding: 0.15rem 0.5rem;">
+                      <span class="teacher-pulse-dot"></span> AI Tutor
+                    </span>
+                  </div>
+                  <div style="font-size: 0.76rem; color: var(--color-text-muted);">
+                    State Board & CBSE • 9-Step Pedagogical Method
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <!-- AI Mode Badge (Cloud AI vs Offline Demo) -->
+              <span class="badge badge-demo" id="ai-mode-status-badge">⚠️ AI Key Setup Needed</span>
+
+              <button type="button" class="btn btn-outline btn-sm" onclick="ChatEngine.clearCurrentSession()">
+                Clear Chat 🧹
+              </button>
+            </div>
+          </div>
+
+          <!-- AI Configuration Alert Strip (Displayed if API Key is not set) -->
+          <div class="ai-config-alert-strip" id="chat-ai-config-strip" style="display: none;"></div>
+
+          <!-- STEP 9: PREMIUM AI VOICE ASSISTANT INTERFACE -->
+          <div class="ai-voice-assistant-hub" id="ai-voice-assistant-hub">
+            <!-- Graceful Fallback / Microphone Error Alert Banner -->
+            <div class="voice-fallback-banner" id="voice-fallback-banner" style="display: none;">
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <span id="voice-fallback-icon">⚠️</span>
+                <span id="voice-fallback-msg">Speech Recognition is supported in Chrome, Edge, and modern browsers.</span>
+              </div>
+              <div class="voice-fallback-actions">
+                <button type="button" class="voice-banner-btn" id="voice-fallback-retry" onclick="VoiceAssistant.retryPermission()">Try Again 🔄</button>
+                <button type="button" class="voice-banner-btn" onclick="VoiceAssistant.hidePermissionAlert()">Dismiss ✕</button>
+              </div>
+            </div>
+
+            <!-- Main Interactive Voice Toolbar -->
+            <div class="voice-hub-main">
+              <!-- Left: Avatar, Animated Sound Wave & Status -->
+              <div class="voice-hub-identity">
+                <div class="voice-avatar-orb ai-robot-avatar" id="voice-avatar-orb" role="img" aria-label="AI Robot" title="AI Robot Tutor">
+                  <span class="ai-robot-antenna"><span></span></span>
+                  <span class="ai-robot-face"><span class="ai-robot-eye"></span><span class="ai-robot-eye"></span><span class="ai-robot-mouth"></span></span>
+                </div>
+                <div class="voice-status-block">
+                  <div class="voice-status-top-line">
+                    <span class="voice-status-pill status-ready" id="chat-voice-status-badge">READY</span>
+                    <div class="sound-wave paused" id="chat-voice-sound-wave" title="Audio waveform">
+                      <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <span class="voice-status-text" id="chat-voice-status-lbl">Voice Assistant: Ready</span>
+                </div>
+              </div>
+
+              <!-- Right: Interactive Controls -->
+              <div class="voice-hub-controls">
+                <!-- Start / Stop Listening Button -->
+                <button type="button" class="voice-control-btn voice-btn-listen" id="btn-voice-listen-toggle" onclick="VoiceAssistant.toggleListening()" title="Start or Stop Microphone Voice Input">
+                  <span id="btn-voice-listen-icon">🎙️</span>
+                  <span id="lbl-voice-listen-text">Start Listening</span>
+                </button>
+
+                <button type="button" class="voice-control-btn voice-btn-play" id="btn-voice-play-last" onclick="VoiceAssistant.playLastGeneratedAnswer()" title="Play the last robot answer" disabled>
+                  ▶ Play
+                </button>
+
+                <button type="button" class="voice-control-btn voice-btn-pause" id="btn-voice-pause-toggle" onclick="VoiceAssistant.togglePause()" title="Pause or resume the robot's answer" disabled>
+                  ⏸ Pause
+                </button>
+
+                <!-- Stop Speaking Audio Button -->
+                <button type="button" class="voice-control-btn voice-btn-stop" id="btn-voice-stop-speaking" onclick="VoiceAssistant.stopSpeaking()" title="Stop Audio Reading Aloud">
+                  🔇 Stop Speaking
+                </button>
+
+                <!-- Replay Last Generated Answer Button -->
+                <button type="button" class="voice-control-btn voice-btn-replay" id="btn-voice-speak-last" onclick="VoiceAssistant.replayLastGeneratedAnswer()" title="Replay Last Answer Aloud" disabled>
+                  🔊 Replay
+                </button>
+
+                <!-- Language Selection: Telugu / English -->
+                <div class="voice-lang-wrapper" title="Voice Language (Telugu / English)">
+                  <select id="chat-voice-language-select" class="voice-select-box" onchange="VoiceAssistant.setLanguage(this.value)">
+                    <option value="te">🇮🇳 తెలుగు (Telugu)</option>
+                    <option value="en" selected>🇬🇧 English</option>
+                  </select>
+                </div>
+
+                <!-- Speed Selector Dropdown -->
+                <select class="voice-select-box" id="chat-voice-speed" onchange="VoiceAssistant.setRate(this.value)" title="Voice Playback Speed">
+                  <option value="0.75">0.75x</option>
+                  <option value="1.0" selected>1.0x Normal</option>
+                  <option value="1.25">1.25x</option>
+                  <option value="1.5">1.5x</option>
+                </select>
+
+                <!-- Voice Studio Modal Trigger Button -->
+                <button type="button" class="voice-control-btn voice-btn-studio" id="btn-voice-studio-open" onclick="VoiceAssistant.openStudioModal()" title="Open Hands-Free Voice Studio">
+                  ✨ Voice Studio
+                </button>
+              </div>
+            </div>
+
+            <!-- Real-Time Live Transcript Preview Strip -->
+            <div class="voice-transcript-strip" id="chat-voice-transcript-strip">
+              <span class="voice-transcript-tag">Live Voice:</span>
+              <span class="voice-transcript-text" id="chat-voice-transcript-text">Tap Start Listening or 🎙️ to ask a question in Telugu or English</span>
+            </div>
+          </div>
+
+          <!-- Subject & Class Selection Bar (Interactive Controls) -->
+          <div class="chat-subject-selection-bar">
+            <div class="chat-class-select-wrapper">
+              <span class="chat-select-icon">🎓</span>
+              <label for="chat-grade-select" class="chat-select-label" data-i18n="chat_class_label">Class:</label>
+              <select class="chat-class-dropdown" id="chat-grade-select" onchange="ChatEngine.onClassChange(this.value)">
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8" selected>Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+
+            <div class="chat-subject-pills-container" id="chat-subject-pills">
+              <button type="button" class="chat-subject-pill active" data-subject="Mathematics" onclick="ChatEngine.selectSubject('Mathematics')">
+                <span class="pill-emoji">📐</span>
+                <span class="pill-name" data-i18n="sub_math">Mathematics</span>
+              </button>
+              <button type="button" class="chat-subject-pill" data-subject="Science" onclick="ChatEngine.selectSubject('Science')">
+                <span class="pill-emoji">🔬</span>
+                <span class="pill-name" data-i18n="sub_science">Science</span>
+              </button>
+              <button type="button" class="chat-subject-pill" data-subject="English" onclick="ChatEngine.selectSubject('English')">
+                <span class="pill-emoji">📖</span>
+                <span class="pill-name" data-i18n="sub_english">English</span>
+              </button>
+              <button type="button" class="chat-subject-pill" data-subject="Telugu" onclick="ChatEngine.selectSubject('Telugu')">
+                <span class="pill-emoji">✍️</span>
+                <span class="pill-name" data-i18n="sub_telugu">Telugu</span>
+              </button>
+              <button type="button" class="chat-subject-pill" data-subject="Social Studies" onclick="ChatEngine.selectSubject('Social Studies')">
+                <span class="pill-emoji">🌍</span>
+                <span class="pill-name" data-i18n="sub_social">Social Studies</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages Feed Scroll Container -->
+          <div class="chat-feed-scroll" id="chat-messages-feed">
+            <!-- Dynamically populated conversation bubbles -->
+          </div>
+
+          <!-- Animated Typing Indicator -->
+          <div class="chat-typing-row" id="chat-typing-box" style="display: none; padding: 0 2rem 0.5rem 2rem;">
+            <div class="chat-avatar-icon teacher ai-robot-avatar" role="img" aria-label="AI Robot">
+              <span class="ai-robot-antenna"><span></span></span>
+              <span class="ai-robot-face"><span class="ai-robot-eye"></span><span class="ai-robot-eye"></span><span class="ai-robot-mouth"></span></span>
+            </div>
+            <div class="typing-dot-box">
+              <span>AI Robot is thinking...</span>
+              <div class="sound-wave" style="height: 14px;">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Input & Suggestions -->
+          <div class="chat-input-bottom-bar">
+            <!-- Suggested Question Chips Header -->
+            <div class="suggested-chips-header" id="suggested-chips-header">
+              <span class="chip-hint-icon">💡</span>
+              <span class="chip-hint-text" id="suggested-chips-label">Suggested Questions for Class 8 Mathematics:</span>
+            </div>
+
+            <!-- Suggested Question Chips -->
+            <div class="chat-suggested-scroll" id="chat-suggested-scroll">
+              <!-- Dynamic Chips -->
+            </div>
+
+            <!-- Live Voice Listening Feedback Strip -->
+            <div id="chat-live-voice-bar" class="chat-live-voice-bar" style="display: none;">
+              <div class="voice-active-indicator">
+                <span class="voice-pulse-ring"></span>
+                <span class="voice-dot"></span>
+              </div>
+              <div class="voice-live-content">
+                <div class="voice-live-title" id="chat-live-voice-status">Listening in English... (Speak your question)</div>
+                <div class="voice-live-transcription" id="chat-live-transcription">...</div>
+              </div>
+              <div class="voice-live-actions">
+                <button type="button" class="btn-voice-action-send" onclick="VoiceAssistant.commitAndSend()" title="Send Question Now">Send ➤</button>
+                <button type="button" class="btn-voice-action-cancel" onclick="VoiceAssistant.cancelListening()" title="Cancel Voice Input">✕</button>
+              </div>
+            </div>
+
+            <!-- Message Compose Bar -->
+            <div class="chat-compose-box">
+              <button type="button" class="chat-mic-btn" id="chat-voice-mic-btn" onclick="VoiceAssistant.toggleListening()" title="Speak doubt with microphone (Telugu or English)">
+                🎙️
+              </button>
+              <textarea class="chat-textarea-input" id="chat-user-textarea" rows="1" placeholder="Ask any school question in Telugu or English (Press Enter to send)..." onkeydown="ChatEngine.handleTextareaKeydown(event)"></textarea>
+              <button type="button" class="chat-send-arrow" id="chat-send-btn" onclick="ChatEngine.sendMessage()" title="Send Question">
+                <span class="btn-text">➤</span>
+                <span class="btn-spinner" style="display: none;">⏳</span>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 4: AI SMART QUIZ MODULE (Class 1-10)                      -->
+    <!-- ============================================================== -->
+    <main id="view-quiz" class="view-section">
+      <div class="quiz-page-container">
+        
+        <!-- SUB-VIEW 1: QUIZ SETUP SCREEN -->
+        <div id="quiz-setup-view" class="quiz-subview active">
+          <div class="quiz-hero-card">
+            <div class="quiz-hero-content">
+              <span class="badge badge-ai" style="font-size: 0.8rem; margin-bottom: 0.75rem;">
+                ✨ Class 1–10 AI Assessment
+              </span>
+              <h1 class="quiz-hero-title">
+                <span data-i18n="quiz_hero_title">AI Smart Quiz Generator</span> 🎯
+              </h1>
+              <p class="quiz-hero-desc" data-i18n="quiz_hero_desc">
+                Test your understanding with 10 intelligent multiple-choice questions customized to your Class and Subject. Instant explanations, score calculation, and progress tracking!
+              </p>
+            </div>
+            <div class="quiz-hero-stat-pill">
+              <div class="stat-number" id="quiz-total-taken-lbl">0</div>
+              <div class="stat-lbl" data-i18n="quiz_stat_completed">Quizzes Completed</div>
+            </div>
+          </div>
+
+          <div class="quiz-config-grid">
+            <!-- Left Configuration Card -->
+            <div class="quiz-config-card">
+              <h3 class="config-card-title">
+                <span>⚙️</span>
+                <span data-i18n="quiz_config_title">Customize Your Quiz</span>
+              </h3>
+
+              <!-- 1. Class Selection -->
+              <div class="config-field-group">
+                <label class="config-label">
+                  <span>🎓</span>
+                  <span data-i18n="quiz_select_class">Select Class (1 to 10):</span>
+                </label>
+                <div class="quiz-class-pill-row" id="quiz-class-picker">
+                  <button type="button" class="quiz-class-btn" data-grade="1" onclick="QuizEngine.setConfigGrade(1)">Class 1</button>
+                  <button type="button" class="quiz-class-btn" data-grade="2" onclick="QuizEngine.setConfigGrade(2)">Class 2</button>
+                  <button type="button" class="quiz-class-btn" data-grade="3" onclick="QuizEngine.setConfigGrade(3)">Class 3</button>
+                  <button type="button" class="quiz-class-btn" data-grade="4" onclick="QuizEngine.setConfigGrade(4)">Class 4</button>
+                  <button type="button" class="quiz-class-btn" data-grade="5" onclick="QuizEngine.setConfigGrade(5)">Class 5</button>
+                  <button type="button" class="quiz-class-btn" data-grade="6" onclick="QuizEngine.setConfigGrade(6)">Class 6</button>
+                  <button type="button" class="quiz-class-btn" data-grade="7" onclick="QuizEngine.setConfigGrade(7)">Class 7</button>
+                  <button type="button" class="quiz-class-btn active" data-grade="8" onclick="QuizEngine.setConfigGrade(8)">Class 8</button>
+                  <button type="button" class="quiz-class-btn" data-grade="9" onclick="QuizEngine.setConfigGrade(9)">Class 9</button>
+                  <button type="button" class="quiz-class-btn" data-grade="10" onclick="QuizEngine.setConfigGrade(10)">Class 10</button>
+                </div>
+              </div>
+
+              <!-- 2. Subject Selection -->
+              <div class="config-field-group">
+                <label class="config-label">
+                  <span>📚</span>
+                  <span data-i18n="quiz_select_subject">Select Subject:</span>
+                </label>
+                <div class="quiz-subject-picker-grid" id="quiz-subject-picker">
+                  <div class="quiz-sub-choice active" data-subject="Mathematics" onclick="QuizEngine.setConfigSubject('Mathematics')">
+                    <span class="sub-icon">📐</span>
+                    <div>
+                      <strong data-i18n="sub_math">Mathematics</strong>
+                      <div class="sub-small-lbl">గణితం • Formulas & Logic</div>
+                    </div>
+                  </div>
+                  <div class="quiz-sub-choice" data-subject="Science" onclick="QuizEngine.setConfigSubject('Science')">
+                    <span class="sub-icon">🔬</span>
+                    <div>
+                      <strong data-i18n="sub_science">Science</strong>
+                      <div class="sub-small-lbl">సైన్స్ • Nature & Physics</div>
+                    </div>
+                  </div>
+                  <div class="quiz-sub-choice" data-subject="English" onclick="QuizEngine.setConfigSubject('English')">
+                    <span class="sub-icon">📖</span>
+                    <div>
+                      <strong data-i18n="sub_english">English</strong>
+                      <div class="sub-small-lbl">ఆంగ్లం • Grammar & Vocabulary</div>
+                    </div>
+                  </div>
+                  <div class="quiz-sub-choice" data-subject="Telugu" onclick="QuizEngine.setConfigSubject('Telugu')">
+                    <span class="sub-icon">✍️</span>
+                    <div>
+                      <strong data-i18n="sub_telugu">Telugu</strong>
+                      <div class="sub-small-lbl">తెలుగు • వ్యాకరణం & పద్యాలు</div>
+                    </div>
+                  </div>
+                  <div class="quiz-sub-choice" data-subject="Social Studies" onclick="QuizEngine.setConfigSubject('Social Studies')">
+                    <span class="sub-icon">🌍</span>
+                    <div>
+                      <strong data-i18n="sub_social">Social Studies</strong>
+                      <div class="sub-small-lbl">సాంఘిక • History & Civics</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Difficulty Level Selection -->
+              <div class="config-field-group">
+                <label class="config-label">
+                  <span>⚡</span>
+                  <span data-i18n="quiz_select_difficulty">Select Difficulty Level:</span>
+                </label>
+                <div class="quiz-diff-row">
+                  <button type="button" class="diff-btn active" data-diff="Easy" onclick="QuizEngine.setConfigDifficulty('Easy')">
+                    <span class="diff-dot green"></span>
+                    <span data-i18n="diff_easy">Easy (సులభం)</span>
+                  </button>
+                  <button type="button" class="diff-btn" data-diff="Medium" onclick="QuizEngine.setConfigDifficulty('Medium')">
+                    <span class="diff-dot yellow"></span>
+                    <span data-i18n="diff_medium">Medium (మధ్యస్థం)</span>
+                  </button>
+                  <button type="button" class="diff-btn" data-diff="Hard" onclick="QuizEngine.setConfigDifficulty('Hard')">
+                    <span class="diff-dot red"></span>
+                    <span data-i18n="diff_hard">Hard (కఠినం)</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Start Action Button -->
+              <button type="button" class="btn btn-primary btn-lg w-full" style="margin-top: 1.5rem; justify-content: center; font-size: 1.05rem;" onclick="QuizEngine.startQuiz()">
+                🚀 <span data-i18n="quiz_btn_start">Start AI Quiz Now (10 Questions)</span>
+              </button>
+            </div>
+
+            <!-- Right Summary & Past Attempts Card -->
+            <div class="quiz-info-card">
+              <h3 class="config-card-title">
+                <span>📋</span>
+                <span data-i18n="quiz_rules_title">Quiz Specifications & Rules</span>
+              </h3>
+
+              <div class="quiz-rules-list">
+                <div class="quiz-rule-item">
+                  <span class="rule-icon">❓</span>
+                  <div>
+                    <strong>10 Questions</strong>
+                    <p>Every quiz contains 10 class-aligned multiple-choice questions.</p>
+                  </div>
+                </div>
+                <div class="quiz-rule-item">
+                  <span class="rule-icon">🔘</span>
+                  <div>
+                    <strong>4 Answer Choices</strong>
+                    <p>Four distinct options (A, B, C, D) per question with single correct choice.</p>
+                  </div>
+                </div>
+                <div class="quiz-rule-item">
+                  <span class="rule-icon">⏱️</span>
+                  <div>
+                    <strong>10 Minutes Timer</strong>
+                    <p>A countdown clock tracks your pacing (1 minute per question average).</p>
+                  </div>
+                </div>
+                <div class="quiz-rule-item">
+                  <span class="rule-icon">💡</span>
+                  <div>
+                    <strong>Instant Explanations</strong>
+                    <p>After submission, see step-by-step reasoning for all correct and incorrect answers.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quiz History Section -->
+              <div class="quiz-history-box" style="margin-top: 1.75rem;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                  <h4 style="font-size: 0.95rem; font-weight: 800;" data-i18n="quiz_history_title">Recent Quiz History</h4>
+                  <button type="button" class="btn btn-outline btn-sm" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;" onclick="QuizEngine.clearHistory()">Clear History</button>
+                </div>
+                <div class="quiz-history-list" id="quiz-history-container">
+                  <!-- Dynamically rendered past quiz attempts -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 2: ACTIVE QUIZ IN-PROGRESS SCREEN -->
+        <div id="quiz-active-view" class="quiz-subview" style="display: none;">
+          
+          <!-- Active Quiz Header & Timer Bar -->
+          <div class="quiz-active-top-bar">
+            <div class="active-quiz-meta">
+              <span class="badge badge-blue" id="active-quiz-badge">Class 8 • Mathematics</span>
+              <span class="badge badge-demo" id="active-diff-badge">Medium</span>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="quiz-timer-pill" id="quiz-timer-pill">
+              <span class="timer-icon">⏳</span>
+              <span class="timer-text" id="quiz-countdown-timer">10:00</span>
+            </div>
+
+            <button type="button" class="btn btn-outline btn-sm" onclick="QuizEngine.confirmQuitQuiz()">
+              ✕ Quit Quiz
+            </button>
+          </div>
+
+          <!-- Progress Indicator -->
+          <div class="quiz-progress-wrapper">
+            <div class="quiz-progress-meta">
+              <span id="quiz-q-counter-lbl">Question 1 of 10</span>
+              <span id="quiz-progress-percent-lbl">10% Complete</span>
+            </div>
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-bar" id="quiz-progress-bar-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+
+          <!-- Active Question Box -->
+          <div class="quiz-question-card">
+            <div class="quiz-q-number-tag" id="quiz-current-q-num">Q1</div>
+            <h2 class="quiz-question-title" id="quiz-current-q-text">
+              Loading Question...
+            </h2>
+
+            <!-- 4 Options Grid -->
+            <div class="quiz-options-container" id="quiz-options-container">
+              <!-- Dynamically populated 4 options -->
+            </div>
+          </div>
+
+          <!-- Bottom Controls & Navigator -->
+          <div class="quiz-bottom-controls-bar">
+            <button type="button" class="btn btn-outline" id="quiz-prev-btn" onclick="QuizEngine.prevQuestion()" disabled>
+              ← Previous
+            </button>
+
+            <!-- 1 to 10 Question Pill Strip -->
+            <div class="quiz-question-pills-strip" id="quiz-question-pills-strip">
+              <!-- 1 to 10 pills -->
+            </div>
+
+            <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="QuizEngine.nextQuestion()">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 3: QUIZ RESULTS & REVIEW SCREEN -->
+        <div id="quiz-results-view" class="quiz-subview" style="display: none;">
+          
+          <!-- Results Score Hero Card -->
+          <div class="quiz-results-hero">
+            <div class="results-badge-wrap" id="results-score-badge-circle">
+              <span class="results-score-num" id="results-score-display">8/10</span>
+              <span class="results-percentage" id="results-percent-display">80%</span>
+            </div>
+            
+            <div class="results-text-block">
+              <span class="badge badge-green" id="results-grade-tag">Grade A+ • Excellent!</span>
+              <h2 class="results-title" id="results-feedback-title">Outstanding Performance! 🌟</h2>
+              <p class="results-feedback-desc" id="results-feedback-desc">
+                You displayed a strong mastery of this topic. Review your answers below to clarify any missed concepts.
+              </p>
+
+              <div class="results-stats-row">
+                <div class="r-stat">
+                  <span class="r-stat-num text-success" id="results-correct-count">8</span>
+                  <span class="r-stat-lbl">Correct Answers</span>
+                </div>
+                <div class="r-stat">
+                  <span class="r-stat-num text-danger" id="results-incorrect-count">2</span>
+                  <span class="r-stat-lbl">Incorrect</span>
+                </div>
+                <div class="r-stat">
+                  <span class="r-stat-num" id="results-time-spent">03:45</span>
+                  <span class="r-stat-lbl">Time Taken</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="results-action-bar">
+            <button type="button" class="btn btn-primary" onclick="QuizEngine.retakeQuiz()">
+              🔄 <span data-i18n="quiz_btn_retake">Retake Quiz</span>
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="QuizEngine.askAITeacherAboutWeakTopics()">
+              👩‍🏫 <span data-i18n="quiz_btn_ask_ai">Ask AI Teacher to Explain Weak Areas</span>
+            </button>
+            <button type="button" class="btn btn-outline" onclick="QuizEngine.returnToSetup()">
+              ⚙️ <span data-i18n="quiz_btn_new_config">Choose Another Subject / Class</span>
+            </button>
+          </div>
+
+          <!-- Detailed Explanations Breakdown (Review All 10 Questions) -->
+          <div class="quiz-review-section">
+            <div class="review-header">
+              <h3>
+                <span>📖</span>
+                <span data-i18n="quiz_review_title">Detailed Answer Key & AI Explanations</span>
+              </h3>
+              <span class="review-sub">Review each question, the correct choice, and step-by-step reasoning.</span>
+            </div>
+
+            <div class="quiz-review-list" id="quiz-review-items-container">
+              <!-- Dynamically populated 10 questions with green/red answer highlighting and explanations -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 5: STUDENT PERFORMANCE & PROGRESS ANALYTICS MODULE        -->
+    <!-- ============================================================== -->
+    <main id="view-analytics" class="view-section">
+      <div class="analytics-page-container">
+        
+        <!-- 1. Hero Summary Header -->
+        <div class="analytics-hero-card">
+          <div class="analytics-hero-content">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+              <span class="badge badge-ai">📊 Real-Time Academic Insights</span>
+              <span class="badge badge-green" id="analytics-student-grade-badge">Class 8 Student</span>
+            </div>
+            <h1 class="analytics-hero-title">
+              <span data-i18n="analytics_hero_title">Student Performance & Progress Analytics</span> 📈
+            </h1>
+            <p class="analytics-hero-desc" data-i18n="analytics_hero_desc">
+              Track your real quiz achievements, subject-wise strengths, study hours, and tailored AI recommendations to excel in AP State Board & CBSE exams.
+            </p>
+          </div>
+
+          <div class="analytics-hero-actions">
+            <div class="period-toggle-group">
+              <button type="button" class="period-btn active" data-period="weekly" onclick="AnalyticsEngine.setPeriod('weekly')">
+                <span data-i18n="period_weekly">Weekly View</span>
+              </button>
+              <button type="button" class="period-btn" data-period="monthly" onclick="AnalyticsEngine.setPeriod('monthly')">
+                <span data-i18n="period_monthly">Monthly View</span>
+              </button>
+              <button type="button" class="period-btn" data-period="all" onclick="AnalyticsEngine.setPeriod('all')">
+                <span data-i18n="period_all">All Time</span>
+              </button>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="AnalyticsEngine.exportReportCard()">
+                📄 <span data-i18n="btn_export_report">Export Report Card</span>
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="AnalyticsEngine.shareWithParents()">
+                👨‍👩‍👧 <span data-i18n="btn_share_parents">Share with Parents</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Top 4 KPI Metrics Row -->
+        <div class="analytics-kpi-grid">
+          <div class="analytics-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">🎯</div>
+            <div>
+              <div class="kpi-num" id="an-total-quizzes">0</div>
+              <div class="kpi-lbl" data-i18n="kpi_quizzes_attempted">Total Quizzes Attempted</div>
+              <div class="kpi-sub" id="an-total-quizzes-sub">0 completed this week</div>
+            </div>
+          </div>
+
+          <div class="analytics-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #ecfdf5; color: #059669;">🏆</div>
+            <div>
+              <div class="kpi-num" id="an-avg-score">--%</div>
+              <div class="kpi-lbl" data-i18n="kpi_avg_score">Average Quiz Score</div>
+              <div class="kpi-sub" id="an-avg-score-sub">Based on actual tests</div>
+            </div>
+          </div>
+
+          <div class="analytics-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">⏱️</div>
+            <div>
+              <div class="kpi-num" id="an-total-hours">14.5 Hrs</div>
+              <div class="kpi-lbl" data-i18n="kpi_learning_hours">Total Learning Hours</div>
+              <div class="kpi-sub" id="an-total-hours-sub">+2.5 hrs vs last week</div>
+            </div>
+          </div>
+
+          <div class="analytics-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #fff1f2; color: #e11d48;">🔥</div>
+            <div>
+              <div class="kpi-num" id="an-streak-days">4 Days</div>
+              <div class="kpi-lbl" data-i18n="kpi_active_streak">Active Learning Streak</div>
+              <div class="kpi-sub" id="an-streak-sub">Daily goals maintained</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Middle Grid: Weekly Study Activity Chart + Strengths & Weaknesses -->
+        <div class="analytics-main-grid">
+          
+          <!-- Left: Interactive Activity Bar Chart -->
+          <div class="analytics-card">
+            <div class="card-head-flex">
+              <div>
+                <h3 class="analytics-card-title">
+                  <span>📊</span>
+                  <span data-i18n="chart_study_activity">Weekly Study Activity & Time Spent</span>
+                </h3>
+                <span class="analytics-card-sub" id="chart-range-subtitle">Minutes dedicated to lessons and quizzes per day</span>
+              </div>
+              <span class="badge badge-blue" id="chart-total-week-badge">Total: 14.5 Hours</span>
+            </div>
+
+            <!-- Interactive Bar Chart Container -->
+            <div class="study-bar-chart" id="study-activity-chart">
+              <!-- 7 Days Bar Columns -->
+            </div>
+
+            <div class="chart-legend-row">
+              <span class="legend-item"><span class="legend-color-dot math"></span> Mathematics</span>
+              <span class="legend-item"><span class="legend-color-dot science"></span> Science</span>
+              <span class="legend-item"><span class="legend-color-dot lang"></span> English & Telugu</span>
+              <span class="legend-item"><span class="legend-color-dot social"></span> Social Studies</span>
+            </div>
+          </div>
+
+          <!-- Right: Strong & Weak Subjects + AI Recommendations -->
+          <div class="analytics-card">
+            <h3 class="analytics-card-title">
+              <span>💡</span>
+              <span data-i18n="title_strengths_weaknesses">Strengths & Improvement Areas</span>
+            </h3>
+            <span class="analytics-card-sub">Calculated from your actual quiz answers and lesson reviews</span>
+
+            <!-- Strengths Section -->
+            <div class="sw-section-box">
+              <div class="sw-heading text-success">
+                <span>🌟</span>
+                <strong data-i18n="label_strong_subjects">Strong Subjects & Mastery:</strong>
+              </div>
+              <div class="sw-tags-container" id="an-strong-tags-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Weaknesses / Revision Section -->
+            <div class="sw-section-box">
+              <div class="sw-heading text-danger">
+                <span>⚠️</span>
+                <strong data-i18n="label_weak_subjects">Topics Needing Revision:</strong>
+              </div>
+              <div class="sw-tags-container" id="an-weak-tags-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- AI Personalized Study Recommendation Box -->
+            <div class="ai-recommendation-card">
+              <div class="ai-rec-head">
+                <span class="avatar-sm">A</span>
+                <div>
+                  <strong>Ananya Ma'am's Personalized Advice</strong>
+                  <span class="ai-rec-role">AI Personal Tutor</span>
+                </div>
+              </div>
+              <p class="ai-rec-text" id="an-ai-rec-text">
+                Loading tailored study plan...
+              </p>
+              <button type="button" class="btn btn-primary btn-sm w-full" style="justify-content: center;" onclick="AnalyticsEngine.openRecommendedSession()">
+                🚀 <span data-i18n="btn_start_recommended">Start Recommended Study Session</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4. Subject-Wise Mastery Progress Bars -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>📚</span>
+                <span data-i18n="title_subject_performance">Subject-Wise Performance Breakdown</span>
+              </h3>
+              <span class="analytics-card-sub">Detailed accuracy percentages across the 5 core school subjects</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.navigate('quiz')">
+              🎯 Take a Quiz to Update
+            </button>
+          </div>
+
+          <div class="subject-mastery-grid" id="an-subject-mastery-grid">
+            <!-- Dynamically populated 5 subject cards with progress bars and badges -->
+          </div>
+        </div>
+
+        <!-- 5. Achievement Badges & Learning Milestones -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>🎖️</span>
+                <span data-i18n="title_milestones">Achievement Badges & Milestones</span>
+              </h3>
+              <span class="analytics-card-sub">Earn badges as you test your knowledge and maintain your study streak</span>
+            </div>
+            <span class="badge badge-green" id="an-badge-unlocked-count">0 / 12 Unlocked</span>
+          </div>
+
+          <div class="badges-grid-container" id="an-badges-grid">
+            <!-- 12 Milestones Badges dynamically generated with locked/unlocked states -->
+          </div>
+        </div>
+
+        <!-- 6. Detailed Quiz History Log Table -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>📋</span>
+                <span data-i18n="title_quiz_log">Quiz History & Assessment Log</span>
+              </h3>
+              <span class="analytics-card-sub">Comprehensive record of past test attempts with dates, scores, and review options</span>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="App.navigate('quiz')">
+                + New Quiz
+              </button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="AnalyticsEngine.clearQuizLog()">
+                Clear Log 🗑️
+              </button>
+            </div>
+          </div>
+
+          <div class="quiz-log-table-wrap">
+            <table class="quiz-log-table" id="an-quiz-log-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Subject</th>
+                  <th>Class</th>
+                  <th>Difficulty</th>
+                  <th>Score</th>
+                  <th>Accuracy</th>
+                  <th>Duration</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="an-quiz-log-tbody">
+                <!-- Dynamically populated or empty state -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- 7. PERSONAL AI STUDY PLANNER VIEW (Class 1 to 10)             -->
+    <!-- ============================================================== -->
+    <main id="view-planner" class="view-section">
+      <div class="planner-page-container">
+
+        <!-- 1. Planner Hero Header Card -->
+        <div class="planner-hero-card">
+          <div class="planner-hero-content">
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
+              <span class="badge badge-ai">🤖 AI Personalized Timetable & Targets</span>
+              <span class="badge badge-green" id="planner-student-grade-badge">Class 8 Student</span>
+              <span class="badge badge-blue" id="planner-board-badge">AP State Board & CBSE</span>
+            </div>
+            <h1 class="planner-hero-title">
+              <span data-i18n="planner_hero_title">AI Personal Study Planner & Timetable</span> 📅
+            </h1>
+            <p class="planner-hero-desc" data-i18n="planner_hero_desc">
+              Organize daily revision, balance subject study hours, track upcoming board exam dates, and receive automated schedule suggestions tailored to your weak areas.
+            </p>
+          </div>
+
+          <div class="planner-hero-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="PlannerEngine.openTaskModal()">
+              ➕ <span data-i18n="btn_add_task">Add Study Task</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="PlannerEngine.autoGenerateSchedule()">
+              ⚡ <span data-i18n="btn_ai_generate_schedule">Auto-Generate Timetable</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="PlannerEngine.openReminderModal()">
+              🔔 <span data-i18n="btn_planner_reminder">Reminders</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="PlannerEngine.openExamModal()">
+              📅 <span data-i18n="btn_add_exam">+ Add Exam</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Class & Subject Filtering Bar -->
+        <div class="planner-filter-strip">
+          <div class="planner-filter-group">
+            <span class="planner-filter-label" data-i18n="lbl_select_class">Class:</span>
+            <div class="planner-class-pills" id="planner-class-pills">
+              <!-- Class 1 to 10 pills -->
+            </div>
+          </div>
+
+          <div class="planner-filter-group">
+            <span class="planner-filter-label" data-i18n="lbl_subject_filter">Subject:</span>
+            <div class="planner-chip-group" id="planner-subject-chips">
+              <!-- Subject filter chips -->
+            </div>
+          </div>
+
+          <div class="planner-filter-group">
+            <span class="planner-filter-label" data-i18n="lbl_day_filter">Day:</span>
+            <div class="planner-chip-group" id="planner-day-chips">
+              <!-- Day filter chips (All, Mon, Tue, etc.) -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Top 4 Daily Progress KPI Cards -->
+        <div class="planner-kpi-grid">
+          <div class="planner-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">🎯</div>
+            <div style="flex: 1;">
+              <div class="kpi-num" id="pl-tasks-completed-num">0 / 0</div>
+              <div class="kpi-lbl" data-i18n="kpi_daily_tasks">Daily Goal Completion</div>
+              <div class="planner-progress-bar-wrap">
+                <div class="planner-progress-bar-fill" id="pl-tasks-progress-fill" style="width: 0%;"></div>
+              </div>
+              <div class="kpi-sub" id="pl-tasks-completed-sub">0% tasks completed today</div>
+            </div>
+          </div>
+
+          <div class="planner-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #f0fdf4; color: #16a34a;">⏱️</div>
+            <div>
+              <div class="kpi-num" id="pl-time-logged-num">0 / 120 Mins</div>
+              <div class="kpi-lbl" data-i18n="kpi_study_time_today">Study Time Target</div>
+              <div class="kpi-sub" id="pl-time-logged-sub">Target: 2.0 Hours Daily</div>
+            </div>
+          </div>
+
+          <div class="planner-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">📝</div>
+            <div>
+              <div class="kpi-num" id="pl-pending-tasks-num">0 Tasks</div>
+              <div class="kpi-lbl" data-i18n="kpi_pending_tasks">Pending Revision Tasks</div>
+              <div class="kpi-sub" id="pl-pending-tasks-sub">Up next in your schedule</div>
+            </div>
+          </div>
+
+          <div class="planner-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #fff1f2; color: #e11d48;">🔥</div>
+            <div>
+              <div class="kpi-num" id="pl-streak-num">4 Days</div>
+              <div class="kpi-lbl" data-i18n="kpi_learning_streak">Active Study Streak</div>
+              <div class="kpi-sub" id="pl-streak-sub">Keep the momentum going!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Smart AI Adaptive Timetable Suggestion Box -->
+        <div class="ai-planner-recommendation-card" id="pl-ai-recommendation-box">
+          <div class="ai-rec-header-row">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div class="ai-avatar-icon">A</div>
+              <div>
+                <strong style="color: #1e293b; font-size: 0.95rem;">Ananya Ma'am's Adaptive Timetable Nudge</strong>
+                <div style="font-size: 0.75rem; color: #64748b;">AI Personal Tutor & Schedule Architect</div>
+              </div>
+            </div>
+            <span class="badge badge-ai" id="pl-ai-rec-badge">⚡ Real-Time Adaptive Alert</span>
+          </div>
+          <p class="ai-planner-rec-text" id="pl-ai-rec-text">
+            Evaluating your recent quiz accuracy to generate targeted study timetable suggestions...
+          </p>
+          <div class="ai-rec-actions-row">
+            <button type="button" class="btn btn-primary btn-sm" onclick="PlannerEngine.addRecommendedSession()">
+              ⚡ <span data-i18n="btn_add_ai_session">Add AI Recommended Revision to Schedule</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="PlannerEngine.openChatWithWeakSubject()">
+              🤖 <span data-i18n="btn_ask_ai_study_plan">Study this Topic with AI Teacher Now</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Main Timetable & Tasks Area -->
+        <div class="planner-main-section">
+          
+          <!-- Controls Toolbar: View Mode & Status Filter Tabs -->
+          <div class="planner-toolbar-card">
+            <div class="planner-mode-toggle">
+              <button type="button" class="mode-btn active" id="pl-view-daily-btn" onclick="PlannerEngine.setViewMode('daily')">
+                📋 <span data-i18n="tab_daily_view">Daily Schedule View</span>
+              </button>
+              <button type="button" class="mode-btn" id="pl-view-weekly-btn" onclick="PlannerEngine.setViewMode('weekly')">
+                📅 <span data-i18n="tab_weekly_view">Weekly Timetable Matrix</span>
+              </button>
+            </div>
+
+            <div class="planner-status-tabs">
+              <button type="button" class="status-tab active" id="pl-tab-all" onclick="PlannerEngine.setStatusFilter('all')">
+                <span data-i18n="filter_all_tasks">All Tasks</span> (<span id="pl-count-all">0</span>)
+              </button>
+              <button type="button" class="status-tab" id="pl-tab-pending" onclick="PlannerEngine.setStatusFilter('pending')">
+                <span data-i18n="filter_pending_tasks">Pending</span> (<span id="pl-count-pending">0</span>)
+              </button>
+              <button type="button" class="status-tab" id="pl-tab-completed" onclick="PlannerEngine.setStatusFilter('completed')">
+                <span data-i18n="filter_completed_tasks">Completed</span> (<span id="pl-count-completed">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Time Slots Container -->
+          <div id="planner-daily-slots-view" class="planner-daily-slots-view">
+            <!-- 4 Time Slots (Morning, Afternoon, Evening, Night) dynamically rendered -->
+          </div>
+
+          <!-- Weekly Matrix Container -->
+          <div id="planner-weekly-grid-view" class="planner-weekly-grid-view" style="display: none;">
+            <!-- 7 Day Columns dynamically rendered -->
+          </div>
+
+        </div>
+
+        <!-- 6. Subject-Wise Weekly Study Hours Distribution -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>📊</span>
+                <span data-i18n="title_subject_hours_dist">Subject-Wise Weekly Study Distribution</span>
+              </h3>
+              <span class="analytics-card-sub" data-i18n="sub_subject_hours_dist">Balanced timetable allocation across core school subjects</span>
+            </div>
+            <span class="badge badge-green" id="pl-total-weekly-hours-badge">Total Planned: 8.5 Hours</span>
+          </div>
+
+          <div class="planner-subject-distribution-grid" id="planner-subject-hours-distribution">
+            <!-- Dynamically populated 5 subject cards with planned weekly hours -->
+          </div>
+        </div>
+
+        <!-- 7. Upcoming School Exams & Assessments Section -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>📅</span>
+                <span data-i18n="title_upcoming_exams">Upcoming School Exams & Assessments</span>
+              </h3>
+              <span class="analytics-card-sub" data-i18n="sub_upcoming_exams">Track AP Board & CBSE exam dates with countdown timers and target goals</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="PlannerEngine.openExamModal()">
+              + <span data-i18n="btn_add_exam">Add Upcoming Exam</span>
+            </button>
+          </div>
+
+          <div class="planner-exams-grid" id="planner-exams-grid">
+            <!-- Dynamically populated exam cards -->
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- 8. ADMIN MANAGEMENT & OPERATIONS PORTAL (Role-Protected)      -->
+    <!-- ============================================================== -->
+    <main id="view-admin" class="view-section">
+      <div class="admin-page-container">
+
+        <!-- Admin Hero Header -->
+        <div class="admin-hero-card">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
+              <span class="badge badge-ai">👑 System Operations & Security Portal</span>
+              <span class="badge badge-green" id="admin-session-role-badge">Role: Administrator</span>
+              <span class="badge badge-blue">Zero-Data Loss Architecture</span>
+            </div>
+            <h1 class="admin-hero-title">
+              Admin Management & Platform Analytics 📊
+            </h1>
+            <p class="admin-hero-desc">
+              Monitor real-time student registrations, manage Class 1–10 curriculums, track quiz assessment health, inspect system security logs, and export database snapshots.
+            </p>
+          </div>
+
+          <div class="admin-hero-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="AdminEngine.refreshData()">
+              🔄 Refresh Stats
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="AdminEngine.exportDatabaseBackup()">
+              💾 Export Database JSON
+            </button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="App.handleLogout()">
+              🚪 Logout Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Top System KPI Cards -->
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #eff6ff; color: #2563eb;">👥</div>
+            <div>
+              <div class="kpi-num" id="admin-kpi-students">0</div>
+              <div class="kpi-lbl">Total Registered Students</div>
+              <div class="kpi-sub">Enrolled Class 1 to 10</div>
+            </div>
+          </div>
+
+          <div class="admin-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #f0fdf4; color: #16a34a;">🎯</div>
+            <div>
+              <div class="kpi-num" id="admin-kpi-quizzes">0</div>
+              <div class="kpi-lbl">Total Quizzes Attempted</div>
+              <div class="kpi-sub">Verified test records</div>
+            </div>
+          </div>
+
+          <div class="admin-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #fffbeb; color: #d97706;">🏆</div>
+            <div>
+              <div class="kpi-num" id="admin-kpi-avg-score">--%</div>
+              <div class="kpi-lbl">Platform Average Score</div>
+              <div class="kpi-sub">Grade A performance index</div>
+            </div>
+          </div>
+
+          <div class="admin-kpi-card">
+            <div class="kpi-icon-wrap" style="background: #fdf4ff; color: #9333ea;">🤖</div>
+            <div>
+              <div class="kpi-num" style="font-size: 1.15rem;" id="admin-kpi-ai-status">Checking...</div>
+              <div class="kpi-lbl">AI Gateway Status</div>
+              <div class="kpi-sub" id="admin-kpi-ai-sub">Server API integration</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Enrollment & Performance Table -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>🎓</span>
+                <span>Registered Students Management</span>
+              </h3>
+              <span class="analytics-card-sub">Inspect individual academic progress, change student grade levels, or manage accounts</span>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <input type="text" id="admin-search-input" class="form-input" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; width: 220px;" placeholder="Search by name or email..." oninput="AdminEngine.filterStudentsTable()">
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="admin-students-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Email / Username</th>
+                  <th>Class</th>
+                  <th>Board</th>
+                  <th>Quizzes</th>
+                  <th>Avg Score</th>
+                  <th>Streak</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-students-tbody">
+                <!-- Dynamically populated with local sample student data -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- System Security & Activity Audit Logs -->
+        <div class="analytics-card" style="margin-top: 1.75rem;">
+          <div class="card-head-flex">
+            <div>
+              <h3 class="analytics-card-title">
+                <span>🛡️</span>
+                <span>System Security & Audit Logs</span>
+              </h3>
+              <span class="analytics-card-sub">Real-time security events, authentication attempts, and AI tutor requests</span>
+            </div>
+            <span class="badge badge-neutral" id="admin-log-count-badge">Live Logging Active</span>
+          </div>
+
+          <div class="admin-table-wrap" style="max-height: 380px; overflow-y: auto;">
+            <table class="admin-table" id="admin-logs-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Action Event</th>
+                  <th>User / Subject</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="admin-logs-tbody">
+                <!-- Dynamically populated with local demo activity logs -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- ==================== PLANNER TASK MODAL ==================== -->
+    <div class="modal-overlay" id="planner-task-modal">
+      <div class="modal-content" style="max-width: 540px;">
+        <button type="button" class="modal-close-btn" onclick="PlannerEngine.closeTaskModal()">✕</button>
+        
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+          <span style="font-size: 1.5rem;">📝</span>
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0;" id="task-modal-title">Add Study Task</h3>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted);">Set topic, duration, and timetable slot</span>
+          </div>
+        </div>
+
+        <form id="form-planner-task" onsubmit="event.preventDefault(); PlannerEngine.saveTaskFromModal();">
+          <input type="hidden" id="task-modal-id" value="">
+
+          <div class="form-group">
+            <label class="form-label" for="task-input-title">Task Topic / Chapter Title *</label>
+            <input type="text" id="task-input-title" class="form-input" placeholder="e.g. Revise Photosynthesis & Plant Cell Structure" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="task-input-subject">Subject</label>
+              <select id="task-input-subject" class="form-select">
+                <option value="Mathematics">Mathematics (గణితం)</option>
+                <option value="Science">Science (సాధారణ శాస్త్రం)</option>
+                <option value="English">English (ఆంగ్లం)</option>
+                <option value="Telugu">Telugu (తెలుగు)</option>
+                <option value="Social Studies">Social Studies (సాంఘిక)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="task-input-grade">Class / Grade</label>
+              <select id="task-input-grade" class="form-select">
+                <option value="1">Class 1</option>
+                <option value="2">Class 2</option>
+                <option value="3">Class 3</option>
+                <option value="4">Class 4</option>
+                <option value="5">Class 5</option>
+                <option value="6">Class 6</option>
+                <option value="7">Class 7</option>
+                <option value="8" selected>Class 8</option>
+                <option value="9">Class 9</option>
+                <option value="10">Class 10</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="task-input-day">Day of Week</label>
+              <select id="task-input-day" class="form-select">
+                <option value="Monday">Monday (సోమవారం)</option>
+                <option value="Tuesday">Tuesday (మంగళవారం)</option>
+                <option value="Wednesday">Wednesday (బుధవారం)</option>
+                <option value="Thursday">Thursday (గురువారం)</option>
+                <option value="Friday">Friday (శుక్రవారం)</option>
+                <option value="Saturday">Saturday (శనివారం)</option>
+                <option value="Sunday">Sunday (ఆదివారం)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="task-input-slot">Timetable Slot</label>
+              <select id="task-input-slot" class="form-select">
+                <option value="morning">Morning (06:00 AM - 08:00 AM)</option>
+                <option value="afternoon">Afternoon (04:00 PM - 06:00 PM)</option>
+                <option value="evening" selected>Evening (06:30 PM - 08:00 PM)</option>
+                <option value="night">Night (08:30 PM - 09:30 PM)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="task-input-duration">Study Duration</label>
+              <select id="task-input-duration" class="form-select">
+                <option value="15">15 Minutes (Quick Review)</option>
+                <option value="30">30 Minutes (Standard)</option>
+                <option value="45" selected>45 Minutes (Focus Session)</option>
+                <option value="60">60 Minutes (Deep Study)</option>
+                <option value="90">90 Minutes (Exam Prep)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="task-input-priority">Priority</label>
+              <select id="task-input-priority" class="form-select">
+                <option value="high">🔴 High Priority (Exam / Difficult)</option>
+                <option value="medium" selected>🟡 Medium Priority</option>
+                <option value="normal">🟢 Normal Priority</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-input-notes">Notes / Specific Textbook Problems</label>
+            <input type="text" id="task-input-notes" class="form-input" placeholder="e.g. AP SCERT Exercise 4.2 questions 1 to 5">
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary w-full" style="justify-content: center;">
+              💾 Save Study Task
+            </button>
+            <button type="button" class="btn btn-outline" onclick="PlannerEngine.closeTaskModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== UPCOMING EXAM MODAL ==================== -->
+    <div class="modal-overlay" id="planner-exam-modal">
+      <div class="modal-content" style="max-width: 500px;">
+        <button type="button" class="modal-close-btn" onclick="PlannerEngine.closeExamModal()">✕</button>
+
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+          <span style="font-size: 1.5rem;">📅</span>
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0;" id="exam-modal-title">Add Upcoming School Exam</h3>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted);">Track test dates, countdowns, and target scores</span>
+          </div>
+        </div>
+
+        <form id="form-planner-exam" onsubmit="event.preventDefault(); PlannerEngine.saveExamFromModal();">
+          <input type="hidden" id="exam-modal-id" value="">
+
+          <div class="form-group">
+            <label class="form-label" for="exam-input-title">Exam / Assessment Name *</label>
+            <input type="text" id="exam-input-title" class="form-input" placeholder="e.g. Mathematics FA-3 Board Test" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="exam-input-subject">Subject</label>
+              <select id="exam-input-subject" class="form-select">
+                <option value="Mathematics">Mathematics</option>
+                <option value="Science">Science</option>
+                <option value="English">English</option>
+                <option value="Telugu">Telugu</option>
+                <option value="Social Studies">Social Studies</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="exam-input-date">Exam Date *</label>
+              <input type="date" id="exam-input-date" class="form-input" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exam-input-target">Target Score</label>
+            <input type="text" id="exam-input-target" class="form-input" placeholder="e.g. 95/100 or Grade A+">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="exam-input-notes">Syllabus Chapters to Cover</label>
+            <input type="text" id="exam-input-notes" class="form-input" placeholder="e.g. Chapters 3, 4, 5 formulas and theorem proofs">
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary w-full" style="justify-content: center;">
+              💾 Save Exam Schedule
+            </button>
+            <button type="button" class="btn btn-outline" onclick="PlannerEngine.closeExamModal()">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== REMINDER SETTINGS MODAL ==================== -->
+    <div class="modal-overlay" id="planner-reminder-modal">
+      <div class="modal-content" style="max-width: 480px;">
+        <button type="button" class="modal-close-btn" onclick="PlannerEngine.closeReminderModal()">✕</button>
+
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1.25rem;">
+          <span style="font-size: 1.5rem;">🔔</span>
+          <div>
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin: 0;">Study Reminders & Notifications</h3>
+            <span style="font-size: 0.8rem; color: var(--color-text-muted);">Stay consistent with daily study alerts</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+            <input type="checkbox" id="reminder-toggle-enabled" checked style="width: 1.1rem; height: 1.1rem;">
+            <span>Enable Daily Study Reminder Notification</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reminder-time-input">Preferred Daily Study Alert Time</label>
+          <input type="time" id="reminder-time-input" class="form-input" value="17:00">
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">Default: 05:00 PM (Ideal for evening focus session)</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reminder-daily-goal-hours">Daily Study Goal (Minutes)</label>
+          <select id="reminder-daily-goal-hours" class="form-select">
+            <option value="60">60 Minutes (1.0 Hour)</option>
+            <option value="90">90 Minutes (1.5 Hours)</option>
+            <option value="120" selected>120 Minutes (2.0 Hours)</option>
+            <option value="150">150 Minutes (2.5 Hours)</option>
+            <option value="180">180 Minutes (3.0 Hours - High School)</option>
+          </select>
+        </div>
+
+        <div style="background: #f8fafc; border: 1px solid var(--color-border); border-radius: 8px; padding: 12px; margin-bottom: 1.25rem;">
+          <strong style="font-size: 0.85rem; color: var(--color-text-main);">🔔 Notification Status:</strong>
+          <p style="font-size: 0.8rem; color: var(--color-text-muted); margin: 4px 0 8px 0;">
+            Desktop notifications keep your daily streak alive. Test a simulated alert now:
+          </p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="PlannerEngine.testReminderAlert()">
+            🔔 Test Reminder Alert Sound & Toast
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+          <button type="button" class="btn btn-primary w-full" style="justify-content: center;" onclick="PlannerEngine.saveReminderSettings()">
+            💾 Save Reminder Settings
+          </button>
+          <button type="button" class="btn btn-outline" onclick="PlannerEngine.closeReminderModal()">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== AUTHENTICATION MODAL ==================== -->
+    <div class="modal-overlay" id="auth-modal">
+      <div class="modal-content">
+        <button type="button" class="modal-close-btn" onclick="App.closeAuthModal()">✕</button>
+        
+        <div class="modal-tab-bar">
+          <button type="button" class="modal-tab active" id="tab-login" onclick="App.switchAuthTab('login')">Student Login</button>
+          <button type="button" class="modal-tab" id="tab-register" onclick="App.switchAuthTab('register')">New Student Register</button>
+          <button type="button" class="modal-tab" id="tab-admin" onclick="App.switchAuthTab('admin')">👑 Admin Portal</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" onsubmit="event.preventDefault(); App.handleLogin();">
+          <div class="form-group">
+            <label class="form-label" for="login-username">Student Email:</label>
+            <input type="email" class="form-input" id="login-username" name="email" autocomplete="username" placeholder="student@school.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password:</label>
+            <input type="password" class="form-input" id="login-password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+          </div>
+          <p class="auth-form-message" id="login-error" role="alert" hidden></p>
+          <p class="auth-storage-note">This frontend demo stores accounts in this browser only; it is not production-secure authentication.</p>
+          <button type="submit" class="btn btn-primary w-full btn-lg">Log In to Dashboard 🚀</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" style="display: none;" onsubmit="event.preventDefault(); App.handleRegister();">
+          <div class="form-group">
+            <label class="form-label">Student Full Name *:</label>
+            <input type="text" class="form-input" id="reg-name" name="name" autocomplete="name" placeholder="e.g. Sai Praneeth" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Student / Parent Email Address *:</label>
+            <input type="email" class="form-input" id="reg-email" name="email" autocomplete="email" placeholder="e.g. student@school.edu" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Create Password * (min 6 characters):</label>
+            <input type="password" class="form-input" id="reg-password" name="new-password" autocomplete="new-password" placeholder="Create a password" minlength="6" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Select Class (1 to 10):</label>
+            <select class="form-select" id="reg-grade">
+              <option value="1">Class 1 (Basic)</option>
+              <option value="2">Class 2 (Basic)</option>
+              <option value="3">Class 3 (Foundation)</option>
+              <option value="4">Class 4 (Foundation)</option>
+              <option value="5">Class 5 (Foundation)</option>
+              <option value="6">Class 6 (Concept)</option>
+              <option value="7">Class 7 (Concept)</option>
+              <option value="8" selected>Class 8 (Concept)</option>
+              <option value="9">Class 9 (Exam Prep)</option>
+              <option value="10">Class 10 (Exam Prep)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Education Board:</label>
+            <select class="form-select" id="reg-board">
+              <option value="AP" selected>Andhra Pradesh State Board (SCERT)</option>
+              <option value="CBSE">CBSE (Central Board)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Medium:</label>
+            <select class="form-select" id="reg-lang">
+              <option value="en">English Medium</option>
+              <option value="te">Telugu Medium (తెలుగు మాధ్యమం)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="reg-consent" required>
+              <span>I have parental / guardian consent to use AI Smart Learn for educational purposes.</span>
+            </label>
+          </div>
+          <p class="auth-form-message" id="register-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary w-full btn-lg">Complete Free Registration ✨</button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form id="form-admin" style="display: none;" onsubmit="event.preventDefault(); App.handleAdminLogin();">
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px; margin-bottom: 1rem; font-size: 0.8rem; color: #1e40af;">
+            🔒 <strong>Administrator Operations Portal:</strong> Access role-protected platform analytics, student records management, and audit logs.
+          </div>
+          <div class="form-group">
+            <label class="form-label">Admin Email or Username *:</label>
+            <input type="text" class="form-input" id="admin-login-identifier" value="admin@aismartlearn.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Admin Password *:</label>
+            <input type="password" class="form-input" id="admin-login-password" value="Admin@12345" required>
+            <span style="font-size: 0.75rem; color: var(--color-text-muted);">Default admin credentials pre-filled</span>
+          </div>
+          <button type="submit" class="btn btn-primary w-full btn-lg" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">Log In to Admin Operations 👑</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- MODAL: STEP 9 AI VOICE STUDIO (Interactive Hands-Free Modal)   -->
+    <!-- ============================================================== -->
+    <div class="modal-overlay" id="modal-voice-studio">
+      <div class="voice-studio-modal-card">
+        <button type="button" class="modal-close-btn" onclick="VoiceAssistant.closeStudioModal()" title="Close Voice Studio">✕</button>
+        
+        <div class="voice-studio-header">
+          <div class="voice-studio-title">
+            <span>🤖 AI Robot Tutor</span>
+            <span class="badge badge-green" style="font-size: 0.7rem;">AI Voice Tutor</span>
+          </div>
+          <div class="voice-studio-subtitle" id="voice-studio-sub">
+            Ask school doubts directly with your voice in Telugu or English
+          </div>
+        </div>
+
+        <!-- Glowing Voice Orb Visualizer -->
+        <div class="voice-studio-orb-wrap">
+          <div class="voice-studio-ripple" id="voice-studio-ripple"></div>
+          <div class="voice-studio-orb ai-robot-avatar" id="voice-studio-orb" onclick="VoiceAssistant.toggleListening()" title="Click to Start/Stop Listening">
+            <span class="ai-robot-antenna"><span></span></span>
+            <span class="ai-robot-face"><span class="ai-robot-eye"></span><span class="ai-robot-eye"></span><span class="ai-robot-mouth"></span></span>
+          </div>
+        </div>
+
+        <div class="voice-studio-status-line" id="voice-studio-status-line">
+          Voice Assistant: Ready
+        </div>
+        <div class="voice-studio-prompt-hint" id="voice-studio-prompt-hint">
+          Tap the microphone orb above and speak your doubt
+        </div>
+
+        <!-- Live Recognized Transcript Box -->
+        <div class="voice-studio-transcript-box">
+          <div class="voice-studio-transcript-label">Recognized Question:</div>
+          <div class="voice-studio-transcript-content" id="voice-studio-transcript-content">
+            Your spoken words will appear here in real-time...
+          </div>
+        </div>
+
+        <!-- Controls & Language Toggle -->
+        <div class="voice-studio-actions">
+          <!-- Language Switch -->
+          <div class="voice-studio-lang-toggle">
+            <button type="button" class="voice-studio-lang-btn active" id="btn-studio-lang-en" onclick="VoiceAssistant.setLanguage('en')">🇬🇧 English</button>
+            <button type="button" class="voice-studio-lang-btn" id="btn-studio-lang-te" onclick="VoiceAssistant.setLanguage('te')">🇮🇳 తెలుగు</button>
+          </div>
+
+          <!-- Big Listening Toggle -->
+          <button type="button" class="btn btn-primary" id="btn-studio-listen-toggle" onclick="VoiceAssistant.toggleListening()" style="padding: 0.5rem 1.25rem;">
+            🎙️ Start Listening
+          </button>
+
+          <button type="button" class="btn btn-secondary" id="btn-studio-play-last" onclick="VoiceAssistant.playLastGeneratedAnswer()" disabled>
+            ▶ Play Answer
+          </button>
+
+          <button type="button" class="btn btn-outline" id="btn-studio-pause-toggle" onclick="VoiceAssistant.togglePause()" style="color: white; border-color: rgba(255,255,255,0.3);" disabled>
+            ⏸ Pause
+          </button>
+
+          <!-- Stop Speaking -->
+          <button type="button" class="btn btn-outline" id="btn-studio-stop-speaking" onclick="VoiceAssistant.stopSpeaking()" style="color: white; border-color: rgba(255,255,255,0.3);">
+            🔇 Stop Speaking
+          </button>
+
+          <!-- Replay Answer -->
+          <button type="button" class="btn btn-secondary" id="btn-studio-replay" onclick="VoiceAssistant.replayLastGeneratedAnswer()" disabled>
+            🔊 Replay Answer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick three-question quiz opened from the main navigation. -->
+    <div class="modal-overlay quick-quiz-overlay" id="quick-quiz-modal" aria-hidden="true">
+      <section class="modal-content quick-quiz-card" role="dialog" aria-modal="true" aria-labelledby="quick-quiz-title">
+        <button type="button" class="modal-close-btn" aria-label="Close quick quiz" data-en-aria-label="Close quick quiz" data-te-aria-label="క్విజ్ మూసివేయండి" onclick="App.closeQuickQuiz()">✕</button>
+        <div class="quick-quiz-header">
+          <span class="badge badge-ai" data-en="3-question mini quiz" data-te="3 ప్రశ్నల చిన్న క్విజ్">3-question mini quiz</span>
+          <h2 id="quick-quiz-title" data-en="Quick knowledge check" data-te="చిన్న జ్ఞాన పరీక్ష">Quick knowledge check</h2>
+          <p data-en="Choose an answer to see instant feedback." data-te="వెంటనే ఫీడ్‌బ్యాక్ పొందడానికి ఒక సమాధానాన్ని ఎంచుకోండి.">Choose an answer to see instant feedback.</p>
+        </div>
+
+        <div class="quick-quiz-progress">
+          <span id="quick-quiz-progress-label">Question 1 of 3</span>
+          <div class="quick-quiz-progress-track"><span id="quick-quiz-progress-fill"></span></div>
+        </div>
+
+        <div id="quick-quiz-question-panel">
+          <h3 class="quick-quiz-question" id="quick-quiz-question"></h3>
+          <div class="quick-quiz-options" id="quick-quiz-options" role="group" aria-labelledby="quick-quiz-question"></div>
+          <p class="quick-quiz-feedback" id="quick-quiz-feedback" role="status" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary quick-quiz-next" id="quick-quiz-next" onclick="App.nextQuickQuiz()" hidden>
+            <span id="quick-quiz-next-label">Next question</span> <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="quick-quiz-result" id="quick-quiz-result" hidden>
+          <div class="quick-quiz-score-badge" id="quick-quiz-score-badge">0 / 3</div>
+          <h3 id="quick-quiz-result-title">Nice work!</h3>
+          <p id="quick-quiz-result-message"></p>
+          <div class="quick-quiz-result-actions">
+            <button type="button" class="btn btn-outline" onclick="App.openQuickQuiz()" data-en="Try again" data-te="మళ్లీ ప్రయత్నించండి">Try again</button>
+            <button type="button" class="btn btn-primary" onclick="App.openFullQuiz()" data-en="Open full AI Quiz" data-te="పూర్తి AI క్విజ్ తెరవండి">Open full AI Quiz</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Toast Notification Bar -->
+    <div class="toast-notice" id="app-toast">
+      <span id="toast-icon">📋</span>
+      <span id="toast-text">Answer copied to clipboard!</span>
+    </div>
+
+    <!-- Master JavaScript Controller (Phase 1, 2, 3 & 4) -->
+    <script src="script.js"></script>
+  </body>
+</html>
